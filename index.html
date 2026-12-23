@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>E-Modul Self-Care Guru TK · PERMA · Sulawesi Tenggara</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F5F5F3;color:#1A1A1A;font-size:17px;-webkit-text-size-adjust:100%}
+.sc{display:none}.sc.active{display:block}
+.app{max-width:680px;margin:0 auto;padding:1rem}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 1.5rem;background:linear-gradient(160deg,#534AB7 0%,#1A7A5E 100%);text-align:center}
+.cvchip{font-size:14px;color:rgba(255,255,255,.7);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;background:rgba(255,255,255,.15);padding:4px 14px;border-radius:20px}
+.cvtit{font-size:28px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:.6rem}
+.cvsub{font-size:16px;color:rgba(255,255,255,.85);line-height:1.7;margin-bottom:1.5rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:1.5rem}
+.pill{background:rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:4px 13px;font-size:15px;font-weight:600}
+.cvmeta{font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:1.5rem}
+.cvbtn{background:#fff;color:#534AB7;border:none;border-radius:12px;padding:13px 36px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.cvbtn:active{opacity:.9}
+.phdr{background:#534AB7;border-radius:12px;padding:1.1rem;margin-bottom:1rem;text-align:center}
+.phtit{font-size:19px;font-weight:700;color:#fff}
+.phsub{font-size:14px;color:rgba(255,255,255,.8);margin-top:3px}
+.pspec{background:#EEEDFE;border-radius:9px;padding:.75rem 1rem;margin-bottom:.75rem;font-size:15px;color:#3C3489}
+.pflow{display:flex;flex-direction:column}
+.pnode{display:flex;gap:9px;align-items:stretch}
+.pspine{display:flex;flex-direction:column;align-items:center;width:38px;flex-shrink:0}
+.pdot2{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.pline{width:2px;flex:1;background:#E0E0E0;margin:2px 0}
+.pcrd{background:#fff;border:1px solid #E8E8E8;border-radius:9px;padding:9px 11px;margin-bottom:7px;flex:1}
+.pulbl{font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:1px}
+.putit{font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:2px}
+.pusub{font-size:14px;color:#888;line-height:1.4}
+.ppills{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px}
+.ppill{background:#F5F5F3;border:1px solid #E8E8E8;border-radius:8px;font-size:12px;color:#666;padding:1px 6px}
+.pendpt{background:#E8F0F8;border:1px solid #B5D4F4;border-radius:9px;padding:9px 12px;margin:.5rem 0;font-size:14px;color:#0C447C}
+.bwrap{display:flex;gap:8px;margin-top:1rem}
+.btnmain{flex:1;padding:11px;border:none;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.bsec{padding:11px 16px;background:#fff;color:#333;border:1px solid #E0E0E0;border-radius:9px;font-size:16px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.bsec:active{background:#F5F5F3}
+.pethdr{background:#1A7A5E;border-radius:12px;padding:1.1rem;margin-bottom:1rem}
+.pettit{font-size:19px;font-weight:700;color:#fff}
+.petsub{font-size:14px;color:rgba(255,255,255,.8);margin-top:3px}
+.petsec{background:#fff;border:1px solid #E8E8E8;border-radius:9px;padding:.9rem;margin-bottom:.75rem}
+.petsect{font-size:15px;font-weight:700;color:#1A7A5E;margin-bottom:.5rem}
+.petli{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:#444;line-height:1.5;margin-bottom:5px}
+.petnum{min-width:18px;height:18px;border-radius:50%;background:#1A7A5E;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.petsgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:.5rem 0}
+.petst{background:#E1F5EE;border-radius:7px;padding:7px 8px;text-align:center}
+.petstn{font-size:19px;font-weight:700;color:#1A7A5E;line-height:1}
+.petstxt{font-size:13px;color:#085041;margin-top:2px;line-height:1.4}
+.petwa{background:#E1F5EE;border-radius:8px;padding:.75rem;margin:.5rem 0;border:1px solid #9FE1CB}
+.petwas{display:flex;gap:7px;align-items:flex-start;font-size:14px;color:#085041;line-height:1.5;margin-bottom:4px}
+.pettg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:.5rem 0}
+.pettt{background:#F5F5F3;border-radius:7px;padding:7px;text-align:center}
+.petttv{font-size:16px;font-weight:700;color:#534AB7}
+.pettl{font-size:13px;color:#888;margin-top:1px;line-height:1.3}
+.petingat{background:#FEF3E2;border-radius:8px;padding:.75rem;font-size:15px;color:#633806;line-height:1.6;border:1px solid #F5D5A8}
+.wahigh{background:#E1F5EE;border-radius:8px;padding:.75rem;border:1px solid #9FE1CB;display:flex;gap:9px;align-items:center}
+.wanum{font-size:17px;font-weight:700;color:#085041}
+.walbl{font-size:13px;color:#0F6E56}
+.thdr{border-radius:12px;padding:1.1rem;margin-bottom:1rem}
+.thtit{font-size:19px;font-weight:700;color:#fff}
+.thsub{font-size:14px;color:rgba(255,255,255,.8);margin-top:3px;line-height:1.4}
+.tintro{background:#fff;border:1px solid #E8E8E8;border-radius:9px;padding:.9rem;margin-bottom:.75rem}
+.tskala{background:#EEEDFE;border-radius:8px;padding:.65rem .9rem;margin:.65rem 0}
+.tsnums{display:flex;gap:2px;margin-bottom:4px}
+.tsn{width:22px;height:22px;border-radius:50%;background:#534AB7;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tslbl{display:flex;justify-content:space-between;font-size:13px;color:#3C3489}
+.tpbar{background:#E0E0E0;border-radius:10px;height:5px;overflow:hidden;margin:0 0 5px}
+.tpfill{height:100%;border-radius:10px;background:#534AB7;transition:width .3s}
+.tplbl{font-size:14px;color:#999;text-align:center;margin-bottom:.75rem}
+.titem{background:#fff;border:1px solid #E8E8E8;border-radius:9px;padding:.85rem;margin-bottom:.6rem}
+.tinum{font-size:12px;font-weight:700;color:#999;margin-bottom:2px}
+.tiq{font-size:16px;color:#1A1A1A;line-height:1.6;margin-bottom:.55rem}
+.tia{display:flex;justify-content:space-between;font-size:13px;color:#888;margin-bottom:.4rem}
+.tsl{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;outline:none;cursor:pointer;background:linear-gradient(to right,#534AB7 50%,#E0E0E0 50%)}
+.tsl::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#534AB7;cursor:pointer;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.tslv{text-align:center;font-size:16px;font-weight:700;color:#534AB7;margin-top:3px}
+.tsbtn{background:#534AB7;color:#fff;border:none;border-radius:10px;padding:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin:1rem 0}
+.htwrap{background:#fff;border:1px solid #E8E8E8;border-radius:10px;padding:1rem;margin-bottom:.75rem}
+.httit{font-size:16px;font-weight:700;color:#534AB7;margin-bottom:.65rem;text-align:center}
+.owbox{background:#534AB7;border-radius:10px;padding:.9rem;margin:.65rem 0;text-align:center}
+.owval{font-size:28px;font-weight:700;color:#fff}
+.owlbl{font-size:13px;color:rgba(255,255,255,.8);margin-top:2px}
+.owkat{font-size:14px;font-weight:700;color:#fff;margin-top:3px}
+.drow{background:#F8F8F6;border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.dbadge{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.dinfo{flex:1}
+.dname{font-size:14px;font-weight:700;color:#1A1A1A}
+.dkat{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;display:inline-block;margin-top:2px}
+.katr{background:#FCEBEB;color:#A32D2D}.kats{background:#FEF3E2;color:#633806}.katt{background:#E1F5EE;color:#085041}
+.dbarw{width:70px;flex-shrink:0}
+.dbar{height:5px;border-radius:2px;background:#E0E0E0;overflow:hidden}
+.dbarfill{height:100%;border-radius:2px;transition:width .5s}
+.dval{font-size:14px;font-weight:700;text-align:right;margin-top:2px}
+.pbox{background:#EEEDFE;border-radius:8px;padding:.75rem;font-size:15px;color:#3C3489;line-height:1.6;margin:.65rem 0}
+.crow{display:flex;align-items:center;gap:7px;margin-bottom:5px;padding:6px 9px;background:#F8F8F6;border-radius:7px}
+.cdim{font-size:14px;font-weight:700;color:#1A1A1A;width:75px;flex-shrink:0}
+.cbars{flex:1;display:flex;flex-direction:column;gap:2px}
+.cbarw{display:flex;align-items:center;gap:4px}
+.cbarl{font-size:12px;color:#999;width:18px;flex-shrink:0}
+.cbar{flex:1;height:4px;border-radius:2px;background:#E0E0E0;overflow:hidden}
+.cbpre{height:100%;border-radius:2px;background:#B0B0D0}
+.cbpost{height:100%;border-radius:2px;background:#534AB7}
+.cdelta{font-size:13px;font-weight:700;width:34px;text-align:right;flex-shrink:0}
+.dpl{color:#085041}.dmi{color:#A32D2D}.dze{color:#999}
+.sbtn{background:#2D6A4F;color:#fff;border:none;border-radius:9px;padding:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%;margin-bottom:6px;display:block}
+.wbtn{background:#25D366;color:#fff;border:none;border-radius:9px;padding:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%;margin-bottom:6px;display:block}
+.kfm{display:none;background:#E1F5EE;border-radius:8px;padding:8px 11px;font-size:14px;color:#085041;border:1px solid #9FE1CB;margin-bottom:6px}
+.mnhdr{background:#534AB7;border-radius:12px;padding:1.1rem;margin-bottom:1rem;text-align:center}
+.mntit{font-size:19px;font-weight:700;color:#fff}
+.mnsub{font-size:14px;color:rgba(255,255,255,.8);margin-top:3px}
+.ucrd{background:#fff;border:1px solid #E8E8E8;border-radius:11px;padding:.9rem;display:flex;align-items:center;gap:11px;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-bottom:7px;transition:all .15s}
+.ucrd:active{opacity:.85}
+.uico{width:46px;height:46px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;flex-shrink:0}
+.uinfo h3{font-size:16px;font-weight:700;color:#1A1A1A;margin-bottom:2px}
+.uinfo p{font-size:14px;color:#888;line-height:1.4}
+.udone{margin-left:auto;font-size:19px;flex-shrink:0}
+.bbk{background:#fff;color:#534AB7;border:1px solid #D8D5EC !important;border:none;border-radius:7px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit;margin-bottom:.75rem;-webkit-tap-highlight-color:transparent}
+.uhdr{border-radius:12px;padding:1rem;display:flex;gap:.8rem;align-items:center;margin-bottom:.85rem}
+.ubadge{border-radius:8px;padding:.5rem .65rem;text-align:center;min-width:54px;background:rgba(255,255,255,.2)}
+.udlbl{font-size:24px;font-weight:700;color:#fff;line-height:1}
+.udunit{font-size:12px;color:rgba(255,255,255,.8);margin-top:2px}
+.uhtit{font-size:19px;font-weight:700;color:#fff;margin-bottom:2px}
+.uhsub{font-size:14px;color:rgba(255,255,255,.8);line-height:1.4}
+.pdots{display:flex;gap:3px;margin-bottom:.85rem;align-items:center}
+.pd{flex:1;height:4px;border-radius:2px;background:#E0E0E0;transition:background .3s}
+.pd.done{background:var(--uc)}
+.plbl{font-size:13px;color:#999;margin-left:6px;white-space:nowrap}
+.cnav{display:flex;gap:4px;margin-bottom:.85rem;flex-wrap:wrap}
+.cbtn{padding:5px 10px;border-radius:15px;border:2px solid #888;background:#DCDCDA;font-size:14px;cursor:pointer;color:#222;font-weight:700;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.cbtn.active{color:#fff !important;background:var(--uc) !important;border-color:var(--uc) !important}
+.comp{display:none}.comp.active{display:block}
+.card{background:#fff;border:1px solid #E8E8E8;border-radius:11px;padding:1rem;margin-bottom:.85rem}
+.clbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.ctit{font-size:18px;font-weight:700;color:#1A1A1A;margin-bottom:.65rem}
+.bt{font-size:16px;color:#555;line-height:1.7;margin-bottom:.6rem}
+.tl{list-style:none;display:flex;flex-direction:column;gap:6px}
+.ti{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;background:#F8F8F6;border-radius:7px;font-size:15px;color:#333;line-height:1.5}
+.tn{min-width:18px;height:18px;border-radius:50%;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.ibar{border-radius:8px;padding:8px 11px;margin:.6rem 0;font-size:14px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:.6rem 0}
+.sc2{background:#F8F8F6;border-radius:7px;padding:8px 9px}
+.sct{font-size:14px;font-weight:700;margin-bottom:2px}
+.scd{font-size:13px;color:#666;line-height:1.4}
+.hbox{border-radius:8px;padding:.8rem .9rem;margin:.6rem 0}
+.hbl{font-size:13px;font-weight:700;margin-bottom:4px}
+.hbt{font-size:15px;line-height:1.6}
+.fbox{border-radius:8px;padding:.8rem .9rem;margin:.6rem 0;border:1px solid #9FE1CB;background:#D8F3DC}
+.fbl{font-size:13px;font-weight:700;color:#085041;margin-bottom:4px}
+.fbt{font-size:15px;color:#085041;line-height:1.6;margin-bottom:5px}
+.fti{font-size:14px;color:#085041;display:flex;gap:6px;line-height:1.5;margin-bottom:3px}
+.qbox{border-radius:0 8px 8px 0;padding:.8rem .9rem;margin:.6rem 0}
+.qt{font-size:16px;line-height:1.7;font-style:italic;margin-bottom:5px}
+.qa{font-size:13px;font-weight:700}
+.ktit{font-size:15px;font-weight:700;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #E8E8E8}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:.5rem 0}
+.ei{border:1px solid #E0E0E0;border-radius:7px;padding:7px 8px;cursor:pointer;font-size:15px;color:#555;display:flex;align-items:center;gap:5px;background:#fff;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.eck{width:14px;height:14px;border-radius:50%;border:1.5px solid #ccc;flex-shrink:0;font-size:12px;display:flex;align-items:center;justify-content:center}
+.ri{margin-bottom:8px;padding:9px;background:#F8F8F6;border-radius:8px}
+.rl{font-size:14px;color:#666;margin-bottom:2px}
+.rq{font-size:14px;font-weight:700;color:#333;margin-bottom:4px;line-height:1.4}
+textarea,input[type=text]{width:100%;padding:7px 9px;border:1px solid #E0E0E0;border-radius:7px;font-size:15px;color:#1A1A1A;background:#fff;resize:none;font-family:inherit;line-height:1.5}
+textarea:focus,input:focus{outline:none}
+.ki{background:#F8F8F6;border-radius:8px;padding:.8rem;margin-bottom:8px}
+.kq{font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.5}
+.kopt{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid #E0E0E0;border-radius:7px;cursor:pointer;font-size:15px;color:#555;background:#fff;margin-bottom:4px;line-height:1.4;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.kopt.sel{border-color:var(--uc);color:var(--ud);background:var(--ul)}
+.kopt.correct{border-color:#0F6E56;background:#E1F5EE;color:#085041}
+.kopt.wrong{border-color:#A32D2D;background:#FCEBEB;color:#501313}
+.kl{min-width:16px;height:16px;border-radius:50%;background:#E0E0E0;color:#666;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.kopt.sel .kl{background:var(--uc);color:#fff}
+.kopt.correct .kl{background:#0F6E56;color:#fff}
+.kopt.wrong .kl{background:#A32D2D;color:#fff}
+.hkuis{display:none;border-radius:8px;padding:8px 11px;margin-top:7px;font-size:15px;background:var(--ul);color:var(--ud)}
+.btnp{padding:9px 18px;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit;font-weight:700;background:var(--uc);-webkit-tap-highlight-color:transparent}
+.btnp:active{opacity:.85}
+.navb{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:.85rem;border-top:1px solid #E8E8E8;gap:7px}
+.navinf{font-size:13px;color:#999}
+.fll{display:flex;flex-direction:column;gap:4px;margin:.5rem 0}
+.fli{display:flex;align-items:center;gap:7px;padding:6px 8px;background:#fff;border-radius:7px;cursor:pointer;font-size:14px;color:#555;border:1px solid #E0E0E0;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.fli.checked{background:var(--ul);border-color:var(--uc);color:var(--ud)}
+.flr{font-size:13px;color:var(--ud);margin-top:3px;font-style:italic;min-height:13px}
+.strgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:.5rem 0}
+.strc{background:#F8F8F6;border-radius:7px;padding:8px;cursor:pointer;border:1px solid #E0E0E0;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.strc.sel{background:var(--ul);border-color:var(--uc)}
+.strt{font-size:14px;font-weight:700;color:var(--uc);margin-bottom:2px}
+.strd{font-size:13px;color:#666;line-height:1.4}
+.strr{font-size:14px;color:var(--ud);margin-top:5px;min-height:14px;font-style:italic}
+.relgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:.5rem 0}
+.relc{background:#F8F8F6;border-radius:7px;padding:8px;cursor:pointer;border:1px solid #E0E0E0;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.relc.active{background:var(--ul);border-color:var(--uc)}
+.relt{font-size:14px;font-weight:700;margin-bottom:2px}
+.reld{font-size:13px;color:#666;line-height:1.4}
+.dtabw{display:flex;gap:4px;flex-wrap:wrap;margin:.5rem 0}
+.dtb{padding:4px 9px;border-radius:13px;border:1px solid #ddd;background:#fff;font-size:14px;cursor:pointer;color:#666;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.dtb.active{color:#fff;background:var(--uc);border-color:var(--uc)}
+.ddet{border-radius:8px;padding:8px 11px;font-size:15px;line-height:1.6;margin-top:4px;background:var(--ul);color:var(--ud)}
+.mkngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:.5rem 0}
+.mknc{background:#F8F8F6;border-radius:7px;padding:8px;text-align:center;cursor:pointer;border:1px solid #E0E0E0;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.mknc.active{background:var(--ul);border-color:var(--uc)}
+.mkni{font-size:20px;margin-bottom:3px}
+.mknt{font-size:13px;font-weight:700}
+.mkndet{border-radius:8px;padding:8px 11px;font-size:15px;line-height:1.6;margin-top:4px;background:var(--ul);color:var(--ud)}
+.ptabw{display:flex;gap:4px;margin:.5rem 0}
+.ptb{padding:4px 11px;border-radius:13px;border:1px solid #ddd;background:#fff;font-size:14px;cursor:pointer;color:#666;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.ptb.active{color:#fff;background:var(--uc);border-color:var(--uc)}
+.pnl{display:none}.pnl.show{display:block}
+.peni{display:flex;align-items:center;gap:7px;padding:6px 8px;background:#F8F8F6;border-radius:7px;cursor:pointer;font-size:15px;color:#555;border:1px solid #E0E0E0;margin-bottom:4px;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.peni.checked{background:var(--ul);border-color:var(--uc);color:var(--ud)}
+.pck{width:14px;height:14px;border-radius:50%;border:1.5px solid #ccc;flex-shrink:0;font-size:12px;display:flex;align-items:center;justify-content:center}
+.peni.checked .pck{background:var(--uc);border-color:var(--uc);color:#fff}
+.penr{font-size:14px;color:var(--ud);margin-top:4px;font-style:italic;min-height:14px}
+.hmbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:.5rem 0}
+.hmbc{background:#F8F8F6;border-radius:7px;padding:8px;cursor:pointer;border:1px solid #E0E0E0;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.hmbc.active{background:var(--ul);border-color:var(--uc)}
+.hmbt{font-size:14px;font-weight:700;margin-bottom:2px}
+.hmbd{font-size:13px;color:#666;line-height:1.4}
+.hmbdet{border-radius:8px;padding:8px 11px;font-size:15px;line-height:1.6;margin-top:4px;background:var(--ul);color:var(--ud)}
+.invgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:.5rem 0}
+.invc{background:#F8F8F6;border-radius:7px;overflow:hidden}
+.invhdr{padding:6px 7px;font-size:13px;font-weight:700;color:#fff;text-align:center}
+.invbody{padding:7px}
+.invi{width:100%;border:1px solid #E0E0E0;border-radius:5px;padding:4px 6px;font-size:14px;background:#fff;color:#1A1A1A;margin-bottom:4px;resize:none;font-family:inherit}
+.surbox{background:#F8F8F6;border-radius:8px;overflow:hidden;margin:.6rem 0}
+.surhdr{padding:8px 11px}
+.surhdt{font-size:14px;font-weight:700;color:#fff}
+.surbody{padding:9px 11px}
+.surft{padding:6px 11px;border-top:1px solid #E8E8E8;font-size:13px;font-style:italic;display:block}
+.fmap{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:.5rem 0}
+.fmc{background:#F8F8F6;border-radius:7px;padding:7px}
+.fml{font-size:13px;font-weight:700;color:var(--uc);margin-bottom:2px}
+.misibox{background:#F8F8F6;border-radius:8px;overflow:hidden;margin:.6rem 0}
+.misihdr{padding:8px 11px}
+.misit{font-size:14px;font-weight:700;color:#fff}
+.misibody{padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+.misirow{display:flex;gap:6px;align-items:flex-start}
+.misil{font-size:13px;font-weight:700;min-width:100px;flex-shrink:0;padding-top:7px}
+.misiinp{flex:1;padding:6px 7px;border:1px solid #E0E0E0;border-radius:6px;font-size:14px;background:#fff;color:#1A1A1A;font-family:inherit}
+.plsec{margin-bottom:.85rem}
+.plhdr{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.plbadge{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+.pltit{font-size:15px;font-weight:700;color:#1A1A1A}
+.plinp{padding-left:35px;display:flex;flex-direction:column;gap:5px}
+.plprog{margin:1rem 0}
+.plstat{display:flex;justify-content:space-between;font-size:13px;color:#888}
+.plbar{background:#E0E0E0;border-radius:10px;height:6px;overflow:hidden;margin:5px 0}
+.plbarf{height:100%;border-radius:10px;transition:width .4s;background:var(--uc)}
+.plmsg{font-size:13px;color:var(--ud);margin-top:2px;font-style:italic}
+.prrow{background:#F8F8F6;border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid #E0E0E0;-webkit-tap-highlight-color:transparent;margin-bottom:4px}
+.prhdr{display:flex;align-items:center;gap:7px;padding:8px 9px}
+.prbadge{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0}
+.prtit{font-size:14px;font-weight:700;color:#1A1A1A;flex:1}
+.prbody{display:none;padding:0 9px 8px 40px;font-size:14px;color:#555;line-height:1.6}
+.prbody.open{display:block}
+.anbox{background:#1A1A2E;border-radius:9px;padding:.85rem;margin:.65rem 0}
+.antit{font-size:13px;font-weight:700;color:#A0A0C0;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+.angrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.anitem{background:rgba(255,255,255,.07);border-radius:6px;padding:6px 8px}
+.anlbl{font-size:12px;color:#8080A0;margin-bottom:1px}
+.anval{font-size:15px;font-weight:700;color:#E0E0F0}
+.anfw{grid-column:1/-1}
+.selesai{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 1.5rem;background:linear-gradient(160deg,#534AB7 0%,#1A7A5E 100%);text-align:center}
+.slico{font-size:52px;margin-bottom:.65rem;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.sltit{font-size:24px;font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.3}
+.slsub{font-size:15px;color:rgba(255,255,255,.85);line-height:1.7;margin-bottom:1.2rem}
+.slchk{display:flex;flex-direction:column;gap:5px;margin-bottom:1.2rem;width:100%;max-width:380px}
+.slci{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:8px;padding:7px 10px;font-size:15px;color:#fff}
+.slquote{background:rgba(255,255,255,.15);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.2rem;width:100%;max-width:380px}
+.slqt{font-size:15px;color:#fff;font-style:italic;line-height:1.6;margin-bottom:5px}
+.slqa{font-size:13px;color:rgba(255,255,255,.75);font-weight:700}
+.slacts{display:flex;flex-direction:column;gap:7px;width:100%;max-width:380px}
+.slbp{background:#fff;color:#534AB7;border:none;border-radius:10px;padding:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%}
+.slbs{background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;padding:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;width:100%}
+.slft{font-size:13px;color:rgba(255,255,255,.6);margin-top:1rem;line-height:1.7}
+#sc-u1{--uc:#C0392B;--ul:#FAECE7;--ud:#712B13}
+#sc-u2{--uc:#B7610A;--ul:#FEF3E2;--ud:#633806}
+#sc-u3{--uc:#1A7A5E;--ul:#E1F5EE;--ud:#085041}
+#sc-u4{--uc:#0C447C;--ul:#E6F1FB;--ud:#0C447C}
+#sc-u5{--uc:#27500A;--ul:#EAF3DE;--ud:#27500A}
+#sc-u6{--uc:#534AB7;--ul:#EEEDFE;--ud:#3C3489}
+#sc-u1 .cbtn.active{background:#C0392B !important;border-color:#C0392B !important;color:#fff !important}
+#sc-u2 .cbtn.active{background:#B7610A !important;border-color:#B7610A !important;color:#fff !important}
+#sc-u3 .cbtn.active{background:#1A7A5E !important;border-color:#1A7A5E !important;color:#fff !important}
+#sc-u4 .cbtn.active{background:#0C447C !important;border-color:#0C447C !important;color:#fff !important}
+#sc-u5 .cbtn.active{background:#27500A !important;border-color:#27500A !important;color:#fff !important}
+#sc-u6 .cbtn.active{background:#534AB7 !important;border-color:#534AB7 !important;color:#fff !important}
+.idlbl{display:block;font-size:14.5px;font-weight:700;color:#444;margin-bottom:4px}
+.idinp{width:100%;box-sizing:border-box;padding:10px 11px;border:1.5px solid #D8D5EC;border-radius:9px;font-size:16px;font-family:inherit;color:#222;background:#fff;outline:none}
+.idinp:focus{border-color:#534AB7}
+.idhint{font-size:13.5px;color:#888;margin-top:3px;line-height:1.4}
+#gs-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:340px;width:calc(100% - 32px);z-index:9999;border-radius:11px;padding:12px 14px;font-size:15.5px;font-weight:600;line-height:1.5;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.22);display:none}
+#gs-toast.ok{background:#1A7A5E}#gs-toast.warn{background:#B7610A}#gs-toast.send{background:#534AB7}
+#gs-toast .gsx{float:right;cursor:pointer;opacity:.8;font-weight:700;margin-left:8px}
+.tslv.belum{color:#B0B0B0;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="sc-cover" class="sc active">
+<div class="cover">
+<div class="cvchip">E-Modul Self-Care Guru TK</div>
+<div class="cvtit">Self-Care untuk Wellbeing Guru TK</div>
+<div class="cvsub">Berbasis Model PERMA · Dikembangkan untuk Guru Taman Kanak-Kanak<br>di Wilayah Pesisir dan Pertambangan Sulawesi Tenggara</div>
+<div class="pills">
+<span class="pill">P · Positive Emotion</span><span class="pill">E · Engagement</span>
+<span class="pill">R · Relationships</span><span class="pill">M · Meaning</span><span class="pill">A · Accomplishment</span>
+</div>
+<div class="cvmeta">Zulaeni Esita · Program Doktor Pendidikan<br>Universitas Muhammadiyah Makassar · 2026</div>
+<button class="cvbtn" onclick="goPeta()">Mulai Belajar →</button>
+</div>
+</div>
+
+<!-- PETA MODUL -->
+<div id="sc-peta" class="sc"><div class="app">
+<div class="phdr"><div class="phtit">Peta Modul</div><div class="phsub">E-Modul Self-Care Guru TK Berbasis PERMA · Sulawesi Tenggara</div></div>
+<div class="pspec">🧭 Modul ini terdiri dari <strong>6 unit</strong> yang dipelajari secara berurutan. Setiap unit membangun pemahaman untuk unit berikutnya.</div>
+<div class="pendpt">📋 <strong>Sebelum Memulai:</strong> Pre-Test Wellbeing · PERMA-Profiler</div>
+<div class="pflow"><div class="pnode">
+<div class="pspine"><div class="pdot2" style="background:#C0392B">P</div><div class="pline"></div></div>
+<div class="pcrd">
+<div class="pulbl" style="color:#C0392B">UNIT 1</div>
+<div class="putit">Positive Emotion</div>
+<div class="pusub">Mengenali dan memupuk emosi positif dalam keseharian</div>
+<div class="ppills"><span class="ppill">🎯 Tujuan</span><span class="ppill">📖 Materi</span><span class="ppill">💬 Kisah</span><span class="ppill">✏️ Aktivitas</span><span class="ppill">❓ Kuis</span></div>
+</div></div><div class="pnode">
+<div class="pspine"><div class="pdot2" style="background:#B7610A">E</div><div class="pline"></div></div>
+<div class="pcrd">
+<div class="pulbl" style="color:#B7610A">UNIT 2</div>
+<div class="putit">Engagement</div>
+<div class="pusub">Menemukan keterlibatan bermakna dalam pekerjaan</div>
+<div class="ppills"><span class="ppill">🎯 Tujuan</span><span class="ppill">📖 Materi</span><span class="ppill">💬 Kisah</span><span class="ppill">✏️ Aktivitas</span><span class="ppill">❓ Kuis</span></div>
+</div></div><div class="pnode">
+<div class="pspine"><div class="pdot2" style="background:#1A7A5E">R</div><div class="pline"></div></div>
+<div class="pcrd">
+<div class="pulbl" style="color:#1A7A5E">UNIT 3</div>
+<div class="putit">Relationships</div>
+<div class="pusub">Membangun dan merawat relasi yang suportif</div>
+<div class="ppills"><span class="ppill">🎯 Tujuan</span><span class="ppill">📖 Materi</span><span class="ppill">💬 Kisah</span><span class="ppill">✏️ Aktivitas</span><span class="ppill">❓ Kuis</span></div>
+</div></div><div class="pnode">
+<div class="pspine"><div class="pdot2" style="background:#0C447C">M</div><div class="pline"></div></div>
+<div class="pcrd">
+<div class="pulbl" style="color:#0C447C">UNIT 4</div>
+<div class="putit">Meaning</div>
+<div class="pusub">Menemukan makna dan tujuan profesi guru TK</div>
+<div class="ppills"><span class="ppill">🎯 Tujuan</span><span class="ppill">📖 Materi</span><span class="ppill">💬 Kisah</span><span class="ppill">✏️ Aktivitas</span><span class="ppill">❓ Kuis</span></div>
+</div></div><div class="pnode">
+<div class="pspine"><div class="pdot2" style="background:#27500A">A</div><div class="pline"></div></div>
+<div class="pcrd">
+<div class="pulbl" style="color:#27500A">UNIT 5</div>
+<div class="putit">Accomplishment</div>
+<div class="pusub">Menghargai dan merayakan pencapaian diri</div>
+<div class="ppills"><span class="ppill">🎯 Tujuan</span><span class="ppill">📖 Materi</span><span class="ppill">💬 Kisah</span><span class="ppill">✏️ Aktivitas</span><span class="ppill">❓ Kuis</span></div>
+</div></div><div class="pnode">
+<div class="pspine"><div class="pdot2" style="background:#534AB7">★</div></div>
+<div class="pcrd">
+<div class="pulbl" style="color:#534AB7">UNIT 6</div>
+<div class="putit">Self-Care Plan</div>
+<div class="pusub">Menyusun rencana self-care personal yang berkelanjutan</div>
+<div class="ppills"><span class="ppill">🎯 Tujuan</span><span class="ppill">📖 Materi</span><span class="ppill">💬 Kisah</span><span class="ppill">✏️ Aktivitas</span><span class="ppill">❓ Kuis</span></div>
+</div></div></div>
+<div class="pendpt">✅ <strong>Setelah Selesai:</strong> Post-Test Wellbeing · PERMA-Profiler</div>
+<div class="bwrap">
+<button class="bsec" onclick="goHome()">← Kembali</button>
+<button class="btnmain" onclick="goPetunjuk()" style="background:#534AB7;color:#fff;border:none">Lanjut ke Petunjuk →</button>
+</div></div></div>
+
+<!-- PETUNJUK PENGGUNAAN -->
+<div id="sc-petunjuk" class="sc"><div class="app">
+<div class="pethdr"><div class="pettit">Petunjuk Penggunaan</div><div class="petsub">Baca dengan seksama sebelum mulai belajar</div></div>
+<div class="petsec">
+<div class="petsect">👩‍🏫 Untuk Siapa Modul Ini?</div>
+<div class="petingat">E-modul ini dirancang khusus untuk <strong>Anda — guru Taman Kanak-Kanak (TK)</strong> yang bekerja di wilayah pesisir dan pertambangan Sulawesi Tenggara. Modul ini dapat dipelajari <strong>secara mandiri</strong> — kapan saja dan di mana saja sesuai waktu Anda.</div>
+</div>
+<div class="petsec">
+<div class="petsect">📌 Urutan Belajar yang Dianjurkan</div>
+<div class="petli"><span class="petnum">1</span><span>Isi <strong>Pre-Test Wellbeing</strong> sebelum memulai modul.</span></div>
+<div class="petli"><span class="petnum">2</span><span>Pelajari unit <strong>secara berurutan</strong> dari Unit 1 hingga Unit 6.</span></div>
+<div class="petli"><span class="petnum">3</span><span>Di setiap unit, ikuti urutan: <strong>Tujuan → Materi → Kisah → Aktivitas → Kuis</strong>.</span></div>
+<div class="petli"><span class="petnum">4</span><span>Setelah Unit 6, isi <strong>Post-Test Wellbeing</strong>.</span></div>
+</div>
+<div class="petsec">
+<div class="petsect">📱 Cara Menggunakan di HP</div>
+<div class="petsgrid">
+<div class="petst"><div class="petstn">1</div><div class="petstxt">Pindai <strong>kode QR</strong> di buku, lalu buka dengan browser HP Anda</div></div>
+<div class="petst"><div class="petstn">2</div><div class="petstxt">Pilih unit dari <strong>menu utama</strong></div></div>
+<div class="petst"><div class="petstn">3</div><div class="petstxt">Gunakan tombol <strong>tab</strong> atau <strong>Berikutnya →</strong></div></div>
+<div class="petst"><div class="petstn">4</div><div class="petstxt">Klik <strong>← Menu Unit</strong> untuk kembali</div></div>
+</div>
+<div class="petwa" style="margin-top:.5rem">
+<div style="font-size:14px;font-weight:700;color:#085041;margin-bottom:5px">🔒 Jawaban Anda Milik Anda</div>
+<div style="font-size:14px;color:#085041">Jawaban dan skor Anda hanya tersimpan di browser perangkat ini dan tidak dikirim kepada siapa pun. Internet diperlukan saat membuka halaman ini. Jika perangkat dipakai bersama, orang lain dapat melihat jawaban Anda.</div>
+</div>
+</div>
+<div class="petsec">
+<div class="petsect">📋 Cara Menyimpan Jawaban</div>
+<div class="petwa">
+<div class="petwas">1️⃣ Isi aktivitas dan refleksi di setiap unit</div>
+<div class="petwas">2️⃣ <span>Klik tombol <strong>"📋 Salin semua jawaban saya"</strong></span></div>
+<div class="petwas">3️⃣ Tempel di aplikasi catatan HP Anda</div>
+<div class="petwas" style="margin-top:6px">Jawaban juga tersimpan otomatis di browser ini, tetapi akan hilang jika data browser dihapus.</div>
+</div>
+</div>
+<div class="petsec">
+<div class="petsect">⏱ Waktu Belajar yang Disarankan</div>
+<div class="pettg">
+<div class="pettt"><div class="petttv">30–45'</div><div class="pettl">per sesi belajar</div></div>
+<div class="pettt"><div class="petttv">1–2 sesi</div><div class="pettl">per unit</div></div>
+<div class="pettt"><div class="petttv">2–3 minggu</div><div class="pettl">seluruh modul</div></div>
+</div>
+</div>
+<div class="petsec">
+<div class="petsect">💡 Yang Perlu Diingat</div>
+<div class="petli"><span>✓</span><span>Jawab semua pertanyaan dengan <strong>jujur</strong> — tidak ada jawaban yang benar atau salah.</span></div>
+<div class="petli"><span>✓</span><span>Luangkan waktu untuk benar-benar <strong>merenungkan</strong> setiap pertanyaan refleksi.</span></div>
+<div class="petli"><span>✓</span><span>Jika kuis ada yang salah, <strong>kembali baca materi</strong> — semua jawaban ada di sana.</span></div>
+<div class="petli"><span>✓</span><span>Salin dan simpan jawaban setiap selesai satu unit — <strong>jangan tunggu</strong> sampai selesai semua unit.</span></div>
+</div>
+<div class="bwrap">
+<button class="bsec" onclick="goPeta()">← Peta Modul</button>
+<button class="btnmain" onclick="goPreTest()" style="background:#0C447C;color:#fff;border:none">Mulai Pre-Test →</button>
+</div>
+</div></div>
+
+<div id="sc-pre" class="sc"><div class="app">
+<div class="thdr" style="background:#0C447C">
+<div class="thtit">Pre-Test Wellbeing</div>
+<div class="thsub">PERMA-F · Isi sebelum mulai belajar · Adaptasi Butler & Kern (2016)</div></div>
+<div class="tintro">
+<p style="font-size:15px;color:#555;line-height:1.7;margin-bottom:.5rem">Berikut ini adalah pertanyaan tentang perasaan dan pengalaman Anda secara umum dalam kehidupan sehari-hari. <strong>Tidak ada jawaban yang benar atau salah.</strong></p>
+<div class="tskala">
+<div class="tsnums"><div class="tsn">0</div><div class="tsn">1</div><div class="tsn">2</div><div class="tsn">3</div><div class="tsn">4</div><div class="tsn">5</div><div class="tsn">6</div><div class="tsn">7</div><div class="tsn">8</div><div class="tsn">9</div><div class="tsn">10</div></div>
+<div class="tslbl"><span>0 = Tidak pernah / Sangat buruk</span><span>10 = Selalu / Sangat baik</span></div></div></div>
+<div class="tpbar"><div class="tpfill" id="pre-pf" style="width:0%"></div></div>
+<div class="tplbl" id="pre-pl">0 dari 23 pertanyaan dijawab</div>
+<div class="titem">
+<div class="tinum">Pertanyaan 1 dari 23</div>
+<div class="tiq">Seberapa sering Anda merasa sedang membuat kemajuan dalam mencapai tujuan-tujuan Anda?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-0" oninput="onSl(this,'pre',0,'A1')">
+<div class="tslv" id="pre-sv-0">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 2 dari 23</div>
+<div class="tiq">Seberapa sering Anda benar-benar terserap dan terfokus pada apa yang sedang Anda kerjakan?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-1" oninput="onSl(this,'pre',1,'E1')">
+<div class="tslv" id="pre-sv-1">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 3 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa gembira dan bahagia?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-2" oninput="onSl(this,'pre',2,'P1')">
+<div class="tslv" id="pre-sv-2">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 4 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa cemas atau khawatir?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-3" oninput="onSl(this,'pre',3,'N1')">
+<div class="tslv" id="pre-sv-3">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 5 dari 23</div>
+<div class="tiq">Seberapa sering Anda berhasil mencapai tujuan-tujuan penting yang telah Anda tetapkan untuk diri sendiri?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-4" oninput="onSl(this,'pre',4,'A2')">
+<div class="tslv" id="pre-sv-4">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 6 dari 23</div>
+<div class="tiq">Secara umum, bagaimana kondisi kesehatan Anda?</div>
+<div class="tia"><span>0 = Sangat buruk</span><span>10 = Sangat baik</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-5" oninput="onSl(this,'pre',5,'H1')">
+<div class="tslv" id="pre-sv-5">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 7 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda menjalani kehidupan yang bermakna dan bertujuan?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-6" oninput="onSl(this,'pre',6,'M1')">
+<div class="tslv" id="pre-sv-6">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 8 dari 23</div>
+<div class="tiq">Sejauh mana Anda mendapatkan bantuan dan dukungan dari orang lain ketika Anda membutuhkannya?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-7" oninput="onSl(this,'pre',7,'R1')">
+<div class="tslv" id="pre-sv-7">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 9 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda merasa bahwa apa yang Anda lakukan dalam hidup ini bernilai dan berharga?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-8" oninput="onSl(this,'pre',8,'M2')">
+<div class="tslv" id="pre-sv-8">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 10 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda merasa antusias dan tertarik pada berbagai hal dalam kehidupan Anda?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-9" oninput="onSl(this,'pre',9,'E2')">
+<div class="tslv" id="pre-sv-9">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 11 dari 23</div>
+<div class="tiq">Seberapa sering Anda merasa kesepian dalam kehidupan sehari-hari?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sangat sering</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-10" oninput="onSl(this,'pre',10,'Lon')">
+<div class="tslv" id="pre-sv-10">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 12 dari 23</div>
+<div class="tiq">Seberapa puas Anda dengan kondisi kesehatan fisik Anda saat ini?</div>
+<div class="tia"><span>0 = Sama sekali tidak puas</span><span>10 = Sangat puas</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-11" oninput="onSl(this,'pre',11,'H2')">
+<div class="tslv" id="pre-sv-11">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 13 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasakan emosi-emosi yang positif?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-12" oninput="onSl(this,'pre',12,'P2')">
+<div class="tslv" id="pre-sv-12">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 14 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa marah?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-13" oninput="onSl(this,'pre',13,'N2')">
+<div class="tslv" id="pre-sv-13">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 15 dari 23</div>
+<div class="tiq">Seberapa sering Anda mampu menangani tanggung jawab-tanggung jawab Anda dengan baik?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-14" oninput="onSl(this,'pre',14,'A3')">
+<div class="tslv" id="pre-sv-14">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 16 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa sedih?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-15" oninput="onSl(this,'pre',15,'N3')">
+<div class="tslv" id="pre-sv-15">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 17 dari 23</div>
+<div class="tiq">Seberapa sering Anda lupa waktu ketika sedang melakukan sesuatu yang Anda nikmati?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-16" oninput="onSl(this,'pre',16,'E3')">
+<div class="tslv" id="pre-sv-16">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 18 dari 23</div>
+<div class="tiq">Dibandingkan dengan orang lain yang seusia dan berjenis kelamin sama, bagaimana kondisi kesehatan Anda?</div>
+<div class="tia"><span>0 = Jauh lebih buruk</span><span>10 = Jauh lebih baik</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-17" oninput="onSl(this,'pre',17,'H3')">
+<div class="tslv" id="pre-sv-17">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 19 dari 23</div>
+<div class="tiq">Sejauh mana Anda merasa dicintai oleh orang-orang di sekitar Anda?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-18" oninput="onSl(this,'pre',18,'R2')">
+<div class="tslv" id="pre-sv-18">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 20 dari 23</div>
+<div class="tiq">Sejauh mana Anda umumnya merasa memiliki arah yang jelas dalam hidup Anda?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-19" oninput="onSl(this,'pre',19,'M3')">
+<div class="tslv" id="pre-sv-19">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 21 dari 23</div>
+<div class="tiq">Seberapa puas Anda dengan hubungan-hubungan personal Anda (dengan keluarga, sahabat, rekan kerja)?</div>
+<div class="tia"><span>0 = Sangat tidak puas</span><span>10 = Sangat puas</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-20" oninput="onSl(this,'pre',20,'R3')">
+<div class="tslv" id="pre-sv-20">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 22 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda merasa tenteram dan damai dalam hati?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-21" oninput="onSl(this,'pre',21,'P3')">
+<div class="tslv" id="pre-sv-21">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 23 dari 23</div>
+<div class="tiq">Secara keseluruhan, seberapa bahagiakah Anda dalam kehidupan saat ini?</div>
+<div class="tia"><span>0 = Sama sekali tidak bahagia</span><span>10 = Sangat bahagia</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="pre-sl-22" oninput="onSl(this,'pre',22,'Hap')">
+<div class="tslv" id="pre-sv-22">5</div></div>
+<div id="pre-sbtn"><button class="tsbtn" onclick="submitT('pre')">Lihat Hasil Saya →</button></div>
+<div id="pre-hsec" style="display:none">
+<div class="htwrap"><div class="httit">Profil Wellbeing Anda · Pre-Test Wellbeing</div><div id="pre-hasil"></div></div>
+
+<button class="sbtn" onclick="salinT('pre')">📋 Salin hasil untuk catatan pribadi</button>
+<div class="kfm" id="pre-kfm">✅ Hasil berhasil disalin! Tempel di aplikasi catatan Anda.</div>
+<button onclick="goMenu()" style="background:#534AB7;color:#fff;border:none;border-radius:9px;padding:11px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin-top:6px">Mulai Belajar E-Modul →</button>
+</div></div></div>
+
+<!-- MENU -->
+<div id="sc-menu" class="sc"><div class="app">
+<div class="mnhdr"><div class="mntit">E-Modul Self-Care Guru TK</div><div class="mnsub">Pilih unit yang ingin dipelajari · Selesaikan secara berurutan</div></div>
+<div class="ucrd" onclick="goUnit(1)"><div class="uico" style="background:#C0392B">P</div><div class="uinfo"><h3>Unit 1 · Positive Emotion</h3><p>Mengenali dan memupuk emosi positif dalam keseharian</p></div><div class="udone" id="done-1">⭕</div></div><div class="ucrd" onclick="goUnit(2)"><div class="uico" style="background:#B7610A">E</div><div class="uinfo"><h3>Unit 2 · Engagement</h3><p>Menemukan keterlibatan bermakna dalam pekerjaan</p></div><div class="udone" id="done-2">⭕</div></div><div class="ucrd" onclick="goUnit(3)"><div class="uico" style="background:#1A7A5E">R</div><div class="uinfo"><h3>Unit 3 · Relationships</h3><p>Membangun dan merawat relasi yang suportif</p></div><div class="udone" id="done-3">⭕</div></div><div class="ucrd" onclick="goUnit(4)"><div class="uico" style="background:#0C447C">M</div><div class="uinfo"><h3>Unit 4 · Meaning</h3><p>Menemukan makna dan tujuan profesi guru TK</p></div><div class="udone" id="done-4">⭕</div></div><div class="ucrd" onclick="goUnit(5)"><div class="uico" style="background:#27500A">A</div><div class="uinfo"><h3>Unit 5 · Accomplishment</h3><p>Menghargai dan merayakan pencapaian diri</p></div><div class="udone" id="done-5">⭕</div></div><div class="ucrd" onclick="goUnit(6)"><div class="uico" style="background:#534AB7">★</div><div class="uinfo"><h3>Unit 6 · Self-Care Plan</h3><p>Menyusun rencana self-care personal yang berkelanjutan</p></div><div class="udone" id="done-6">⭕</div></div>
+<div style="margin-top:.75rem;padding:.75rem;background:#E6F1FB;border-radius:9px;font-size:15px;color:#0C447C;text-align:center">
+Setelah menyelesaikan semua unit, lanjutkan ke <strong>Post-Test Wellbeing</strong><br>
+<button onclick="goPostTest()" style="background:#0C447C;color:#fff;border:none;border-radius:7px;padding:7px 16px;font-size:15px;font-weight:700;cursor:pointer;margin-top:7px;font-family:inherit">Isi Post-Test Wellbeing →</button>
+</div>
+</div></div>
+
+<!-- UNIT 1 -->
+<div id="sc-u1" class="sc"><div class="app">
+<button class="bbk" onclick="goMenu()">← Menu Unit</button>
+<div class="uhdr" style="background:#C0392B">
+  <div class="ubadge"><div class="udlbl">P</div><div class="udunit">Unit 1</div></div>
+  <div><div class="uhtit">Positive Emotion</div><div class="uhsub">Mengenali dan memupuk emosi positif dalam keseharian · Sulawesi Tenggara</div></div>
+</div>
+<div class="pdots" style="--uc:#C0392B"><div class="pd  done" id="u1-pd0"></div><div class="pd" id="u1-pd1"></div><div class="pd" id="u1-pd2"></div><div class="pd" id="u1-pd3"></div><div class="pd" id="u1-pd4"></div><span class="plbl" id="u1-plbl">1 dari 5</span></div>
+<div class="cnav"><button class="cbtn active" data-u="1" data-c="0" onclick="navC(1,0)">🎯 Tujuan</button><button class="cbtn" data-u="1" data-c="1" onclick="navC(1,1)">📖 Materi</button><button class="cbtn" data-u="1" data-c="2" onclick="navC(1,2)">💬 Kisah</button><button class="cbtn" data-u="1" data-c="3" onclick="navC(1,3)">✏️ Aktivitas</button><button class="cbtn" data-u="1" data-c="4" onclick="navC(1,4)">❓ Kuis</button></div>
+<div class="comp active" id="u1-c0"><div class="card">
+<div class="clbl" style="color:#C0392B">Komponen 1</div><div class="ctit">Tujuan pembelajaran</div>
+<p class="bt">Setelah mempelajari unit ini, Anda diharapkan mampu:</p>
+<ul class="tl"><li class="ti"><span class="tn" style="background:#C0392B">1</span><span>Memahami konsep emosi positif dan perannya dalam kesejahteraan guru TK.</span></li><li class="ti"><span class="tn" style="background:#C0392B">2</span><span>Mengenali emosi-emosi positif yang sudah Anda miliki dalam keseharian.</span></li><li class="ti"><span class="tn" style="background:#C0392B">3</span><span>Menerapkan strategi sederhana untuk memupuk emosi positif setiap hari.</span></li><li class="ti"><span class="tn" style="background:#C0392B">4</span><span>Menghubungkan pengalaman pribadi dengan dimensi Positive Emotion dalam PERMA.</span></li></ul>
+</div><div class="ibar" style="background:#FAECE7;color:#712B13">⏱ Estimasi waktu: 30–45 menit · Dapat diselesaikan dalam 1–2 sesi belajar</div></div>
+
+<div class="comp" id="u1-c1"><div class="card">
+<div class="clbl" style="color:#C0392B">Komponen 2</div><div class="ctit">Apa itu emosi positif?</div>
+<p class="bt">Pernahkah Anda merasakan hari yang berat, lalu tiba-tiba seorang anak berlari dan memeluk kaki Anda sambil berteriak "Ibu guru!" dengan senyum selebar langit? Sesuatu dalam diri Anda berubah seketika. Itulah emosi positif.</p>
+<p class="bt">Emosi positif adalah pengalaman perasaan yang menyenangkan dan membangun — rasa syukur, sukacita, ketenangan, kebanggaan, harapan, dan rasa terhubung. Dalam Model PERMA, dimensi Positive Emotion adalah fondasi utama kesejahteraan.</p>
+<div class="hbox" style="background:#FAECE7;color:#712B13"><div class="hbl">Emosi positif yang relevan bagi guru TK</div>
+<div class="sg"><div class="sc2"><div class="sct" style="color:#C0392B">Rasa syukur</div><div class="scd">Menghargai hal-hal baik kecil dalam pekerjaan</div></div>
+<div class="sc2"><div class="sct" style="color:#C0392B">Sukacita</div><div class="scd">Perasaan senang dari momen bersama anak-anak</div></div>
+<div class="sc2"><div class="sct" style="color:#C0392B">Ketenangan</div><div class="scd">Rasa damai di lingkungan yang nyaman</div></div>
+<div class="sc2"><div class="sct" style="color:#C0392B">Kebanggaan</div><div class="scd">Rasa puas melihat anak didik berkembang</div></div></div></div>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Strategi memupuk emosi positif</div>
+<div class="sg"><div class="sc2"><div class="sct" style="color:#C0392B">Jurnal syukur harian</div><div class="scd">Tuliskan 3 hal kecil yang Anda syukuri setiap malam</div></div>
+<div class="sc2"><div class="sct" style="color:#C0392B">Momen jeda sadar</div><div class="scd">30 detik sebelum kelas: tarik napas, hadir sepenuhnya</div></div>
+<div class="sc2"><div class="sct" style="color:#C0392B">Kenali pemantik</div><div class="scd">Identifikasi apa yang paling sering membuat Anda tersenyum</div></div>
+<div class="sc2"><div class="sct" style="color:#C0392B">Setting emosi</div><div class="scd">Aktif siapkan emosi positif sebelum menghadapi anak-anak</div></div></div>
+</div>
+<div class="fbox"><div class="fbl">🏃 Self-Care Fisik · Tidur sebagai fondasi emosi positif</div>
+<div class="fbt">Kualitas tidur secara langsung memengaruhi kemampuan otak memproses emosi positif. Tanpa istirahat fisik yang memadai, memupuk emosi positif menjadi jauh lebih sulit.</div>
+<div class="fti">✓ Usahakan tidur 7–8 jam atau tidur siang 15–20 menit saat jeda sekolah.</div>
+<div class="fti">✓ Hindari membawa pekerjaan administrasi ke tempat tidur.</div>
+<div class="fti">✓ Buat rutinitas malam yang menenangkan: berdoa, membaca, atau duduk tenang.</div></div></div>
+
+<div class="comp" id="u1-c2"><div class="card">
+<div class="clbl" style="color:#C0392B">Komponen 3</div><div class="ctit">Kisah nyata dari lapangan</div>
+<p class="bt">Kisah-kisah berikut bersumber dari wawancara mendalam dengan guru-guru TK di wilayah pesisir dan pertambangan Sulawesi Tenggara.</p>
+<div class="ktit" style="color:#C0392B">Kisah 1 · Sumber kekuatan dari dalam</div>
+<p class="bt">Ibu S. adalah kepala sekolah TK di wilayah pesisir. Setiap pagi ia harus tiba di sekolah dengan wajah ceria meski urusan di rumah belum tuntas.</p>
+<div class="qbox" style="border-left:3px solid #C0392B;background:#FAECE7">
+<div class="qt">"Saya tidak ambil dari luar. Sumbernya dari dalam sendiriji. Saya harus bahagiakan dulu diri saya sebelum saya bahagiakan orang lain. Begitu prinsip saya. Kalau kita sudah bahagiakan diri ta sendiri, baru kita bisa pengaruhi orang lain, apalagi anak-anak ta di sekolah."</div>
+<div class="qa" style="color:#712B13">— Ibu S., Kepala Sekolah TK, wilayah pesisir Sulawesi Tenggara</div></div>
+<div class="hbox" style="background:#E1F5EE;color:#085041;margin-top:.25rem"><div class="hbt">Prinsip Ibu S. adalah inti dari dimensi Positive Emotion dalam PERMA: sebelum memberikan energi positif kepada anak didik, guru perlu mengisi dulu wadah emosinya sendiri.</div></div>
+<div class="ktit" style="color:#C0392B;margin-top:1rem">Kisah 2 · Anak-anak sebagai penghilang stres</div>
+<p class="bt">Ibu N. sudah mengabdi 21 tahun dan menyeberang laut setiap hari untuk mengajar.</p>
+<div class="qbox" style="border-left:3px solid #C0392B;background:#FAECE7">
+<div class="qt">"Kalau kita mengajar sama anak-anak, biar ada masalah dalam rumah, tapi setelah kita ketemu sama anak-anak di sekolah, kita langsung semangat. Rasanya hilang semuami itu masalah di rumah. Justru itu anak-anakmi yang jadi penghilang stresku."</div>
+<div class="qa" style="color:#712B13">— Ibu N., guru TK, 21 tahun mengabdi, wilayah pesisir Sulawesi Tenggara</div></div>
+</div></div>
+
+<div class="comp" id="u1-c3"><div class="card">
+<div class="clbl" style="color:#C0392B">Komponen 4</div><div class="ctit">Aktivitas &amp; refleksi</div>
+<p class="bt">Jawab dengan jujur. Setelah selesai, Anda dapat menyalin jawaban untuk catatan pribadi.</p>
+<div class="ktit">Aktivitas 1 · Peta emosi positif saya</div>
+<p style="font-size:14px;color:#666;margin-bottom:6px">Centang emosi yang pernah Anda rasakan dalam satu minggu terakhir:</p>
+<div class="egrid" id="u1-emo"><div class="ei" data-label="Rasa syukur" onclick="ckEmo(this)"><span class="eck"></span>Rasa syukur</div><div class="ei" data-label="Sukacita/senang" onclick="ckEmo(this)"><span class="eck"></span>Sukacita/senang</div><div class="ei" data-label="Ketenangan" onclick="ckEmo(this)"><span class="eck"></span>Ketenangan</div><div class="ei" data-label="Harapan" onclick="ckEmo(this)"><span class="eck"></span>Harapan</div><div class="ei" data-label="Kebanggaan" onclick="ckEmo(this)"><span class="eck"></span>Kebanggaan</div><div class="ei" data-label="Kasih sayang" onclick="ckEmo(this)"><span class="eck"></span>Kasih sayang</div><div class="ei" data-label="Semangat" onclick="ckEmo(this)"><span class="eck"></span>Semangat</div><div class="ei" data-label="Terhibur/gembira" onclick="ckEmo(this)"><span class="eck"></span>Terhibur/gembira</div></div>
+<div id="u1-emo-r" style="font-size:14px;color:#712B13;margin-top:5px;font-style:italic;min-height:14px"></div>
+<div class="ktit" style="margin-top:1rem">Aktivitas 2 · Jurnal syukur mini hari ini</div>
+<div class="ri"><div class="rl">1. Hal yang saya syukuri hari ini:</div><textarea id="u1-s1" rows="2" placeholder="Tuliskan di sini..."></textarea></div>
+<div class="ri"><div class="rl">2. Momen kecil yang membuat saya tersenyum:</div><textarea id="u1-s2" rows="2" placeholder="Tuliskan di sini..."></textarea></div>
+<div class="ri"><div class="rl">3. Satu hal tentang pekerjaan saya yang saya hargai:</div><textarea id="u1-s3" rows="2" placeholder="Tuliskan di sini..."></textarea></div>
+<div class="ktit" style="margin-top:1rem">Aktivitas 3 · Refleksi kisah nyata</div>
+<div class="ri"><div class="rq">Dari kisah Ibu S. — apakah prinsip membahagiakan diri sendiri terlebih dahulu pernah Anda terapkan?</div><textarea id="u1-r1" rows="3" placeholder="Ceritakan pengalaman Anda..."></textarea></div>
+<div class="ri"><div class="rq">Apa pemantik emosi positif terkuat Anda saat bekerja sebagai guru TK?</div><textarea id="u1-r2" rows="3" placeholder="Ceritakan satu momen konkret..."></textarea></div>
+<div class="ri"><div class="rq">Apa hambatan terbesar? Satu langkah kecil yang bisa dicoba minggu depan:</div><textarea id="u1-r3" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div style="margin-top:1rem">
+<button class="sbtn" onclick="doSalin(1)">📋 Salin semua jawaban saya</button>
+<div class="kfm" id="u1-kfm">✅ Jawaban berhasil disalin! Tempel di aplikasi catatan Anda.</div></div></div></div>
+
+<div class="comp" id="u1-c4"><div class="card"><div class="clbl" style="color:#C0392B">Komponen 5</div><div class="ctit">Kuis formatif</div>
+<p class="bt">Pilih jawaban yang paling tepat. Semua jawaban ada dalam materi di atas.</p>
+<div class="ki"><div class="kq">1. Dalam Model PERMA, dimensi "P" merujuk pada:</div><div class="kopt" data-u="1" data-q="0" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Positive Environment (Lingkungan Positif)</div><div class="kopt" data-u="1" data-q="0" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Positive Emotion (Emosi Positif)</div><div class="kopt" data-u="1" data-q="0" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Professional Engagement</div><div class="kopt" data-u="1" data-q="0" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Personal Achievement</div></div><div class="ki"><div class="kq">2. Memupuk emosi positif dalam materi ini BUKAN berarti:</div><div class="kopt" data-u="1" data-q="1" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Melatih diri mengenali momen-momen baik dalam keseharian</div><div class="kopt" data-u="1" data-q="1" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Selalu merasa bahagia dan tidak boleh merasa sedih sama sekali</div><div class="kopt" data-u="1" data-q="1" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Menghargai hal-hal kecil yang menyenangkan di tempat kerja</div><div class="kopt" data-u="1" data-q="1" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Menciptakan momen positif meski di tengah tantangan</div></div><div class="ki"><div class="kq">3. Prinsip Ibu S. dalam kisah nyata ini paling sesuai dengan konsep:</div><div class="kopt" data-u="1" data-q="2" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Institutionalized emotional labor</div><div class="kopt" data-u="1" data-q="2" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Self-permission barrier</div><div class="kopt" data-u="1" data-q="2" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Self-care sebagai fondasi emosi positif profesional</div><div class="kopt" data-u="1" data-q="2" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Superficial wellbeing</div></div><div class="ki"><div class="kq">4. Strategi memupuk emosi positif yang BUKAN disarankan dalam materi ini:</div><div class="kopt" data-u="1" data-q="3" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Menulis jurnal syukur tiga hal setiap malam</div><div class="kopt" data-u="1" data-q="3" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Melakukan momen jeda sadar sebelum masuk kelas</div><div class="kopt" data-u="1" data-q="3" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Memendam semua perasaan negatif agar tidak mengganggu pekerjaan</div><div class="kopt" data-u="1" data-q="3" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Berbagi cerita positif dengan rekan guru setiap hari</div></div><div class="ki"><div class="kq">5. Kisah Ibu N. menggambarkan bahwa interaksi dengan anak didik dapat:</div><div class="kopt" data-u="1" data-q="4" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Menambah beban emosional guru TK</div><div class="kopt" data-u="1" data-q="4" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Menjadi sumber emosi positif autentik yang memulihkan</div><div class="kopt" data-u="1" data-q="4" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Membuat guru melupakan masalah secara permanen</div><div class="kopt" data-u="1" data-q="4" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Menggantikan kebutuhan istirahat fisik guru</div></div><button class="btnp" onclick="cekK(1)" style="margin-top:4px">Periksa jawaban saya</button>
+<div class="hkuis" id="u1-hk"></div></div></div><div class="navb">
+<button class="bsec" id="u1-prev" style="visibility:hidden" onclick="navC(1,curC[1]-1)">← Sebelumnya</button>
+<span class="navinf" id="u1-ni">Komponen 1 dari 5</span>
+<button class="btnp" id="u1-next" onclick="handleN(1)" style="background:#C0392B">Berikutnya →</button></div>
+</div></div>
+
+<!-- UNIT 2 -->
+<div id="sc-u2" class="sc"><div class="app">
+<button class="bbk" onclick="goMenu()">← Menu Unit</button>
+<div class="uhdr" style="background:#B7610A">
+  <div class="ubadge"><div class="udlbl">E</div><div class="udunit">Unit 2</div></div>
+  <div><div class="uhtit">Engagement</div><div class="uhsub">Menemukan keterlibatan bermakna dalam pekerjaan · Sulawesi Tenggara</div></div>
+</div>
+<div class="pdots" style="--uc:#B7610A"><div class="pd  done" id="u2-pd0"></div><div class="pd" id="u2-pd1"></div><div class="pd" id="u2-pd2"></div><div class="pd" id="u2-pd3"></div><div class="pd" id="u2-pd4"></div><span class="plbl" id="u2-plbl">1 dari 5</span></div>
+<div class="cnav"><button class="cbtn active" data-u="2" data-c="0" onclick="navC(2,0)">🎯 Tujuan</button><button class="cbtn" data-u="2" data-c="1" onclick="navC(2,1)">📖 Materi</button><button class="cbtn" data-u="2" data-c="2" onclick="navC(2,2)">💬 Kisah</button><button class="cbtn" data-u="2" data-c="3" onclick="navC(2,3)">✏️ Aktivitas</button><button class="cbtn" data-u="2" data-c="4" onclick="navC(2,4)">❓ Kuis</button></div>
+<div class="comp active" id="u2-c0"><div class="card">
+<div class="clbl" style="color:#B7610A">Komponen 1</div><div class="ctit">Tujuan pembelajaran</div>
+<p class="bt">Setelah mempelajari unit ini, Anda diharapkan mampu:</p>
+<ul class="tl"><li class="ti"><span class="tn" style="background:#B7610A">1</span><span>Memahami konsep engagement dan kondisi flow dalam pekerjaan sebagai guru TK.</span></li><li class="ti"><span class="tn" style="background:#B7610A">2</span><span>Mengenali kekuatan unik (character strengths) diri sendiri yang mendukung keterlibatan penuh.</span></li><li class="ti"><span class="tn" style="background:#B7610A">3</span><span>Mengidentifikasi momen-momen flow yang pernah Anda alami dalam keseharian.</span></li><li class="ti"><span class="tn" style="background:#B7610A">4</span><span>Menerapkan strategi untuk meningkatkan engagement dalam pekerjaan sehari-hari.</span></li></ul>
+</div><div class="ibar" style="background:#FEF3E2;color:#633806">⏱ Estimasi waktu: 30–45 menit</div></div>
+
+<div class="comp" id="u2-c1"><div class="card">
+<div class="clbl" style="color:#B7610A">Komponen 2</div><div class="ctit">Apa itu engagement dan flow?</div>
+<p class="bt">Pernahkah Anda mengajar dan tiba-tiba menyadari satu jam sudah berlalu — padahal rasanya baru beberapa menit? Anda begitu asyik bersama anak-anak sampai lupa waktu. Itulah flow — tanda kondisi engagement yang sesungguhnya.</p>
+<p class="bt">Engagement adalah kondisi ketika seseorang terlibat sepenuhnya — pikiran, perasaan, dan tenaga — dalam apa yang sedang dikerjakan. Guru yang engaged tidak hanya hadir secara fisik di kelas; ia hadir secara psikologis.</p>
+<div class="hbox" style="background:#FEF3E2;color:#633806"><div class="hbl">Tanda-tanda kondisi flow saat mengajar (klik untuk centang)</div>
+<div class="fll" id="u2-flow"><div class="fli" onclick="ckFlow(this)"><span class="eck"></span>Waktu terasa cepat berlalu saat mengajar</div><div class="fli" onclick="ckFlow(this)"><span class="eck"></span>Fokus penuh pada anak-anak tanpa terganggu</div><div class="fli" onclick="ckFlow(this)"><span class="eck"></span>Merasa tertantang dengan cara yang menyenangkan</div><div class="fli" onclick="ckFlow(this)"><span class="eck"></span>Kepuasan dari dalam diri, bukan dari pujian orang lain</div><div class="fli" onclick="ckFlow(this)"><span class="eck"></span>Merasa ini memang saya — pekerjaan ini cocok</div></div>
+<div class="flr" id="u2-flr"></div></div>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Kekuatan unik guru TK (klik untuk pilih maks. 2)</div>
+<div class="strgrid" id="u2-str"><div class="strc" onclick="pilStr(this)" data-label="Kreativitas"><div class="strt">Kreativitas</div><div class="strd">Membuat media dari bahan alam</div></div><div class="strc" onclick="pilStr(this)" data-label="Kasih sayang"><div class="strt">Kasih sayang</div><div class="strd">Merespons anak dengan kelembutan</div></div><div class="strc" onclick="pilStr(this)" data-label="Kesabaran"><div class="strt">Kesabaran</div><div class="strd">Menghadapi tantrum dengan tenang</div></div><div class="strc" onclick="pilStr(this)" data-label="Semangat belajar"><div class="strt">Semangat belajar</div><div class="strd">Mencoba metode baru dan berbagi ilmu</div></div><div class="strc" onclick="pilStr(this)" data-label="Adaptabilitas"><div class="strt">Adaptabilitas</div><div class="strd">Mengajar di kondisi dan wilayah terbatas</div></div><div class="strc" onclick="pilStr(this)" data-label="Kehangatan"><div class="strt">Kehangatan</div><div class="strd">Membangun relasi hangat dengan semua pihak</div></div></div>
+<div class="strr" id="u2-strr">Klik kekuatan yang paling menggambarkan diri Anda (maks. 2)...</div>
+</div>
+<div class="fbox"><div class="fbl">🏃 Self-Care Fisik · Kondisi prima sebagai syarat engagement</div>
+<div class="fbt">Kelelahan fisik kronis adalah penghalang terbesar kondisi flow. Sulit terlibat penuh saat tubuh sudah kelebihan beban.</div>
+<div class="fti">✓ Lakukan peregangan ringan 5 menit sebelum masuk kelas.</div>
+<div class="fti">✓ Minum air yang cukup — dehidrasi ringan sudah menurunkan konsentrasi.</div>
+<div class="fti">✓ Jangan melewatkan makan siang meski hari sibuk.</div></div></div>
+
+<div class="comp" id="u2-c2"><div class="card">
+<div class="clbl" style="color:#B7610A">Komponen 3</div><div class="ctit">Kisah nyata dari lapangan</div>
+<div class="ktit" style="color:#B7610A">Kisah 1 · Terlibat penuh, bukan sekadar hadir</div>
+<p class="bt">Ibu F. adalah guru TK di wilayah pertambangan. Baginya, mengajar bukan sekadar kewajiban.</p>
+<div class="qbox" style="border-left:3px solid #B7610A;background:#FEF3E2">
+<div class="qt">"Kalau saya, nda hanya jalankan tugas mengajar saja, tapi juga aktif terlibat di berbagai kegiatan TK, seperti merancang acara peringatan hari besar, mendekor kelas bersama teman-teman guru. Yang motivasi saya itu karena saya merasa bertanggung jawab dan memang saya cinta sama dunia anak-anak."</div>
+<div class="qa" style="color:#633806">— Ibu F., guru TK, 5 tahun mengabdi, wilayah pertambangan Sulawesi Tenggara</div></div>
+<div class="ktit" style="color:#B7610A;margin-top:1rem">Kisah 2 · Perkembangan anak sebagai sumber flow</div>
+<p class="bt">Ibu N.H., guru TK muda di wilayah pesisir, menemukan sumber flow-nya dalam hal yang sederhana.</p>
+<div class="qbox" style="border-left:3px solid #B7610A;background:#FEF3E2">
+<div class="qt">"Motivasi utama saya adalah melihat perkembangan anak-anak setiap hari, karena itu memberi kepuasan batin dan semangat untuk terus kasi kontribusi ke mereka. Saya terlibat penuh dalam pekerjaanku, baik itu saat proses mengajar, membuat media pembelajaran, juga dengan semua kegiatan di luar kelas."</div>
+<div class="qa" style="color:#633806">— Ibu N.H., guru TK, 3 tahun mengabdi, wilayah pesisir Sulawesi Tenggara</div></div>
+</div></div>
+
+<div class="comp" id="u2-c3"><div class="card">
+<div class="clbl" style="color:#B7610A">Komponen 4</div><div class="ctit">Aktivitas &amp; refleksi</div>
+<div class="ktit">Aktivitas 1 · Peta momen flow saya</div>
+<div class="fmap">
+<div class="fmc"><div class="fml">Situasinya seperti apa?</div><textarea id="u2-f1" rows="2" placeholder="Saat itu saya sedang..."></textarea></div>
+<div class="fmc"><div class="fml">Apa yang saya rasakan?</div><textarea id="u2-f2" rows="2" placeholder="Perasaan saya..."></textarea></div>
+<div class="fmc"><div class="fml">Kegiatan yang membuat engaged?</div><textarea id="u2-f3" rows="2" placeholder="Kegiatan tersebut..."></textarea></div>
+<div class="fmc"><div class="fml">Kekuatan yang muncul?</div><textarea id="u2-f4" rows="2" placeholder="Kekuatan yang saya gunakan..."></textarea></div></div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 2 · Kekuatan unik saya</div>
+<div class="ri"><div class="rq">Kekuatan 1 saya adalah: ............... Cara saya menggunakannya:</div><textarea id="u2-k1" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div class="ri"><div class="rq">Kekuatan 2 saya adalah: ............... Cara saya menggunakannya:</div><textarea id="u2-k2" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 3 · Refleksi kisah nyata</div>
+<div class="ri"><div class="rq">Dari kisah Ibu F. — apakah ada bagian yang mencerminkan pengalaman Anda?</div><textarea id="u2-r1" rows="3" placeholder="Ceritakan..."></textarea></div>
+<div class="ri"><div class="rq">Apa sumber flow terbesar Anda sebagai guru TK?</div><textarea id="u2-r2" rows="3" placeholder="Ceritakan..."></textarea></div>
+<div class="ri"><div class="rq">Satu hal konkret yang bisa Anda lakukan minggu depan:</div><textarea id="u2-r3" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div style="margin-top:1rem">
+<button class="sbtn" onclick="doSalin(2)">📋 Salin semua jawaban saya</button>
+<div class="kfm" id="u2-kfm">✅ Jawaban berhasil disalin! Tempel di aplikasi catatan Anda.</div></div></div></div>
+<div class="comp" id="u2-c4"><div class="card"><div class="clbl" style="color:#B7610A">Komponen 5</div><div class="ctit">Kuis formatif</div>
+<p class="bt">Pilih jawaban yang paling tepat. Semua jawaban ada dalam materi di atas.</p>
+<div class="ki"><div class="kq">1. Dalam Model PERMA, dimensi "E" (Engagement) merujuk pada:</div><div class="kopt" data-u="2" data-q="0" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Emosi positif yang dipaksakan</div><div class="kopt" data-u="2" data-q="0" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Keterlibatan bermakna dengan segenap diri dalam pekerjaan</div><div class="kopt" data-u="2" data-q="0" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Motivasi dari luar diri guru TK</div><div class="kopt" data-u="2" data-q="0" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Efektivitas mengajar di kelas</div></div><div class="ki"><div class="kq">2. Kondisi flow dalam pekerjaan guru TK ditandai oleh:</div><div class="kopt" data-u="2" data-q="1" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Selalu bersemangat penuh sepanjang hari tanpa merasa lelah</div><div class="kopt" data-u="2" data-q="1" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Mendapat pujian dari kepala sekolah setiap hari</div><div class="kopt" data-u="2" data-q="1" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Waktu terasa cepat berlalu karena terserap penuh dalam mengajar</div><div class="kopt" data-u="2" data-q="1" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Menyelesaikan semua tugas administrasi tepat waktu</div></div><div class="ki"><div class="kq">3. Ibu F. dalam kisah nyata ini menggambarkan keterlibatannya bersumber dari:</div><div class="kopt" data-u="2" data-q="2" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Tuntutan kepala sekolah dan orang tua murid</div><div class="kopt" data-u="2" data-q="2" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Rasa tanggung jawab dan kecintaan terhadap dunia anak-anak</div><div class="kopt" data-u="2" data-q="2" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Keinginan mendapatkan sertifikasi dan tunjangan</div><div class="kopt" data-u="2" data-q="2" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Persaingan dengan rekan guru yang lebih berpengalaman</div></div><div class="ki"><div class="kq">4. Engagement bisa dipupuk di tengah keterbatasan. Kuncinya adalah:</div><div class="kopt" data-u="2" data-q="3" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Menunggu kondisi sekolah membaik sebelum mulai terlibat</div><div class="kopt" data-u="2" data-q="3" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Meminta fasilitas lebih banyak dari pemerintah</div><div class="kopt" data-u="2" data-q="3" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Mengenali momen-momen kecil di mana Anda merasa paling hidup saat mengajar</div><div class="kopt" data-u="2" data-q="3" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Mengabaikan perasaan jenuh dan terus bekerja keras</div></div><div class="ki"><div class="kq">5. Manakah contoh kekuatan karakter guru TK yang mendukung engagement?</div><div class="kopt" data-u="2" data-q="4" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Kemampuan memasak dan menjahit kostum lomba</div><div class="kopt" data-u="2" data-q="4" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Kreativitas dalam memanfaatkan bahan alam sebagai media pembelajaran</div><div class="kopt" data-u="2" data-q="4" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Kemampuan mengoperasikan komputer dengan cepat</div><div class="kopt" data-u="2" data-q="4" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Pengalaman bekerja di luar profesi guru sebelumnya</div></div><button class="btnp" onclick="cekK(2)" style="margin-top:4px">Periksa jawaban saya</button>
+<div class="hkuis" id="u2-hk"></div></div></div><div class="navb">
+<button class="bsec" id="u2-prev" style="visibility:hidden" onclick="navC(2,curC[2]-1)">← Sebelumnya</button>
+<span class="navinf" id="u2-ni">Komponen 1 dari 5</span>
+<button class="btnp" id="u2-next" onclick="handleN(2)" style="background:#B7610A">Berikutnya →</button></div>
+</div></div>
+
+<!-- UNIT 3 -->
+<div id="sc-u3" class="sc"><div class="app">
+<button class="bbk" onclick="goMenu()">← Menu Unit</button>
+<div class="uhdr" style="background:#1A7A5E">
+  <div class="ubadge"><div class="udlbl">R</div><div class="udunit">Unit 3</div></div>
+  <div><div class="uhtit">Relationships</div><div class="uhsub">Membangun dan merawat relasi yang suportif · Sulawesi Tenggara</div></div>
+</div>
+<div class="pdots" style="--uc:#1A7A5E"><div class="pd  done" id="u3-pd0"></div><div class="pd" id="u3-pd1"></div><div class="pd" id="u3-pd2"></div><div class="pd" id="u3-pd3"></div><div class="pd" id="u3-pd4"></div><span class="plbl" id="u3-plbl">1 dari 5</span></div>
+<div class="cnav"><button class="cbtn active" data-u="3" data-c="0" onclick="navC(3,0)">🎯 Tujuan</button><button class="cbtn" data-u="3" data-c="1" onclick="navC(3,1)">📖 Materi</button><button class="cbtn" data-u="3" data-c="2" onclick="navC(3,2)">💬 Kisah</button><button class="cbtn" data-u="3" data-c="3" onclick="navC(3,3)">✏️ Aktivitas</button><button class="cbtn" data-u="3" data-c="4" onclick="navC(3,4)">❓ Kuis</button></div>
+<div class="comp active" id="u3-c0"><div class="card">
+<div class="clbl" style="color:#1A7A5E">Komponen 1</div><div class="ctit">Tujuan pembelajaran</div>
+<ul class="tl"><li class="ti"><span class="tn" style="background:#1A7A5E">1</span><span>Memahami peran relasi yang suportif dalam mendukung kesejahteraan guru TK.</span></li><li class="ti"><span class="tn" style="background:#1A7A5E">2</span><span>Mengenali jenis-jenis dukungan sosial yang sudah Anda terima dan berikan.</span></li><li class="ti"><span class="tn" style="background:#1A7A5E">3</span><span>Mengidentifikasi relasi-relasi bermakna dalam lingkaran sosial Anda.</span></li><li class="ti"><span class="tn" style="background:#1A7A5E">4</span><span>Menerapkan langkah-langkah konkret untuk membangun relasi yang suportif.</span></li></ul>
+</div><div class="ibar" style="background:#E1F5EE;color:#085041">⏱ Estimasi waktu: 30–45 menit</div></div>
+
+<div class="comp" id="u3-c1"><div class="card">
+<div class="clbl" style="color:#1A7A5E">Komponen 2</div><div class="ctit">Relasi bermakna dalam kehidupan guru TK</div>
+<p class="bt">Di saat hari yang berat, satu kalimat dari rekan guru — "tidak apa-apa, saya bantu" — bisa mengubah segalanya. Dalam Model PERMA, dimensi R bukan sekadar tentang memiliki banyak teman, melainkan tentang relasi yang bermakna dan saling mendukung.</p>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Empat lingkaran relasi guru TK (klik untuk detail)</div>
+<div class="relgrid" id="u3-rel"><div class="relc" data-r="0" onclick="pilRel(this)"><div class="relt" style="color:#1A7A5E">👥 Rekan sejawat</div><div class="reld">Lingkaran pertama — paling dekat sehari-hari</div></div><div class="relc" data-r="1" onclick="pilRel(this)"><div class="relt" style="color:#1A7A5E">⭐ Kepala sekolah</div><div class="reld">Lingkaran kedua — dukungan profesional</div></div><div class="relc" data-r="2" onclick="pilRel(this)"><div class="relt" style="color:#1A7A5E">🏠 Keluarga</div><div class="reld">Lingkaran ketiga — fondasi emosional terkuat</div></div><div class="relc" data-r="3" onclick="pilRel(this)"><div class="relt" style="color:#1A7A5E">👨‍👩‍👧 Orang tua murid</div><div class="reld">Lingkaran keempat — mitra pendidikan</div></div></div>
+<div class="ddet" id="u3-reld" style="background:#E1F5EE;color:#085041">Klik setiap lingkaran untuk melihat fungsinya dalam kehidupan guru TK.</div>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Jenis dukungan sosial (klik untuk contoh)</div>
+<div class="dtabw"><button class="dtb active" data-i="0" onclick="pilDtab(this)">Emosional</button><button class="dtb" data-i="1" onclick="pilDtab(this)">Instrumental</button><button class="dtb" data-i="2" onclick="pilDtab(this)">Informasi</button><button class="dtb" data-i="3" onclick="pilDtab(this)">Penghargaan</button></div>
+<div class="ddet" id="u3-dtabd" style="background:#E1F5EE;color:#085041">Dukungan emosional: rasa didengar, dipahami, dan diterima apa adanya. Contoh: rekan guru yang mau mendengarkan saat Anda berkeluh kesah tanpa menghakimi setelah hari yang berat.</div>
+</div>
+<div class="fbox"><div class="fbl">🏃 Self-Care Fisik · Kesehatan fisik memengaruhi kualitas relasi</div>
+<div class="fbt">Seseorang yang kelelahan fisik cenderung lebih mudah tersinggung dan menarik diri dari relasi sosial.</div>
+<div class="fti">✓ Olahraga ringan bersama rekan guru — merawat relasi sekaligus kesehatan fisik.</div>
+<div class="fti">✓ Jika fisik sangat lelah, komunikasikan kepada rekan atau kepala sekolah.</div></div></div>
+
+<div class="comp" id="u3-c2"><div class="card">
+<div class="clbl" style="color:#1A7A5E">Komponen 3</div><div class="ctit">Kisah nyata dari lapangan</div>
+<div class="ktit" style="color:#1A7A5E">Kisah 1 · Badai ombak terkalahkan oleh kebersamaan</div>
+<div class="qbox" style="border-left:3px solid #1A7A5E;background:#E1F5EE">
+<div class="qt">"Yang membuat saya bertahan di sana itu karena orang-orangnya disana, terutama pimpinanku itu sangat baik, terus teman-teman saya, kekompakan, dan saling menghargai. Jadi biar badai, aksesnya sulit ke TK karena harus menyeberang laut saya lalui saja. Disana itu kami semua kerjakan bersama-sama."</div>
+<div class="qa" style="color:#085041">— Ibu N., guru TK, 21 tahun mengabdi, wilayah pesisir Sulawesi Tenggara</div></div>
+<div class="ktit" style="color:#1A7A5E;margin-top:1rem">Kisah 2 · Saling mendukung saat ingin menyerah</div>
+<div class="qbox" style="border-left:3px solid #1A7A5E;background:#E1F5EE">
+<div class="qt">"Alhamdulillah karena kami, guru-guru disini sering tukar pikiran satu sama lain, trus kita juga disini itu saling mendukung dan mensupport satu sama lain."</div>
+<div class="qa" style="color:#085041">— Ibu F., guru TK, 5 tahun mengabdi, wilayah pertambangan Sulawesi Tenggara</div></div>
+<div class="ktit" style="color:#1A7A5E;margin-top:1rem">Kisah 3 · Keluarga sebagai pondasi semangat</div>
+<div class="qbox" style="border-left:3px solid #1A7A5E;background:#E1F5EE">
+<div class="qt">"Faktor dukungan dari keluarga — masyaallah sekali itu. Kalau saya, dukungan keluargami yang paling masyaallah banget untuk saya. Teman-teman sejawat juga. Dengan lingkungan yang masyaallah sekali seperti yang ada di TK — itu mempengaruhi untuk semangat untuk belajar."</div>
+<div class="qa" style="color:#085041">— Ibu Sr., guru TK, 9 tahun mengabdi, wilayah pertambangan Sulawesi Tenggara</div></div>
+</div></div>
+
+<div class="comp" id="u3-c3"><div class="card">
+<div class="clbl" style="color:#1A7A5E">Komponen 4</div><div class="ctit">Aktivitas &amp; refleksi</div>
+<div class="ktit">Aktivitas 1 · Peta relasi bermakna saya</div>
+<div class="ri"><div class="rq">Dukungan emosional — yang mendengarkan dan memahami saya:</div><textarea id="u3-a1" rows="2" placeholder="Nama/inisial dan contoh dukungannya..."></textarea></div>
+<div class="ri"><div class="rq">Dukungan instrumental — yang membantu secara nyata:</div><textarea id="u3-a2" rows="2" placeholder="Nama/inisial dan contoh dukungannya..."></textarea></div>
+<div class="ri"><div class="rq">Dukungan informasi — yang memberi saran berharga:</div><textarea id="u3-a3" rows="2" placeholder="Nama/inisial dan contoh dukungannya..."></textarea></div>
+<div class="ri"><div class="rq">Dukungan penghargaan — yang mengakui kerja keras saya:</div><textarea id="u3-a4" rows="2" placeholder="Nama/inisial dan contoh dukungannya..."></textarea></div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 2 · Surat apresiasi singkat</div>
+<div class="surbox"><div class="surhdr" style="background:#1A7A5E"><div class="surhdt">Kepada orang yang paling sering mendukung saya...</div></div>
+<div class="surbody"><textarea id="u3-surat" rows="4" placeholder="Tuliskan apresiasi Anda — 3–5 kalimat sudah cukup..."></textarea></div>
+<div class="surft" style="color:#085041">Cobalah sampaikan langsung atau kirimkan via WhatsApp setelah selesai.</div></div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 3 · Refleksi kisah nyata</div>
+<div class="ri"><div class="rq">Dari kisah Ibu N. — pernahkah relasi dengan rekan guru menguatkan Anda di momen sulit?</div><textarea id="u3-r1" rows="3" placeholder="Ceritakan..."></textarea></div>
+<div class="ri"><div class="rq">Adakah seseorang yang mungkin sedang membutuhkan dukungan serupa dengan Ibu F.?</div><textarea id="u3-r2" rows="3" placeholder="Apa yang bisa Anda lakukan?"></textarea></div>
+<div class="ri"><div class="rq">Satu hal kecil yang bisa Anda lakukan untuk merawat relasi keluarga hari ini:</div><textarea id="u3-r3" rows="3" placeholder="Tuliskan komitmen Anda..."></textarea></div>
+<div style="margin-top:1rem">
+<button class="sbtn" onclick="doSalin(3)">📋 Salin semua jawaban saya</button>
+<div class="kfm" id="u3-kfm">✅ Jawaban berhasil disalin! Tempel di aplikasi catatan Anda.</div></div></div></div>
+<div class="comp" id="u3-c4"><div class="card"><div class="clbl" style="color:#1A7A5E">Komponen 5</div><div class="ctit">Kuis formatif</div>
+<p class="bt">Pilih jawaban yang paling tepat. Semua jawaban ada dalam materi di atas.</p>
+<div class="ki"><div class="kq">1. Dalam Model PERMA, dimensi "R" (Relationships) merujuk pada:</div><div class="kopt" data-u="3" data-q="0" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Rutinitas kerja yang terstruktur dan konsisten</div><div class="kopt" data-u="3" data-q="0" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Relasi yang bermakna, hangat, dan saling mendukung</div><div class="kopt" data-u="3" data-q="0" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Rekognisi dari pemerintah atas profesi guru TK</div><div class="kopt" data-u="3" data-q="0" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Rencana pengembangan karir guru TK</div></div><div class="ki"><div class="kq">2. Dalam kerangka JD-R, dukungan sosial berfungsi sebagai buffer (pelindung/penyangga). Konsep ini dari teori:</div><div class="kopt" data-u="3" data-q="1" data-v="a" onclick="pickK(this)"><span class="kl">A</span>PERMA (Seligman)</div><div class="kopt" data-u="3" data-q="1" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Job Demands-Resources — JD-R (Bakker & Demerouti)</div><div class="kopt" data-u="3" data-q="1" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Teori Belajar Sosial Bandura</div><div class="kopt" data-u="3" data-q="1" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Teori Motivasi Maslow</div></div><div class="ki"><div class="kq">3. Ibu N. tetap bertahan mengajar meski menyeberang laut setiap hari karena:</div><div class="kopt" data-u="3" data-q="2" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Gaji yang tinggi dan fasilitas sekolah yang lengkap</div><div class="kopt" data-u="3" data-q="2" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Tuntutan kontrak kerja yang tidak bisa diputus</div><div class="kopt" data-u="3" data-q="2" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Kekompakan tim, saling menghargai, dan dukungan pimpinan</div><div class="kopt" data-u="3" data-q="2" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Tidak ada pilihan pekerjaan lain di daerahnya</div></div><div class="ki"><div class="kq">4. Manakah yang merupakan contoh dukungan instrumental dalam konteks guru TK?</div><div class="kopt" data-u="3" data-q="3" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Kepala sekolah memberikan motivasi secara verbal</div><div class="kopt" data-u="3" data-q="3" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Orang tua murid mengucapkan terima kasih</div><div class="kopt" data-u="3" data-q="3" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Rekan guru bersedia menggantikan mengajar saat Anda tidak bisa hadir</div><div class="kopt" data-u="3" data-q="3" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Teman sejawat mendengarkan keluhan Anda setelah jam mengajar</div></div><div class="ki"><div class="kq">5. Cara paling efektif merawat relasi di tengah kesibukan guru TK adalah:</div><div class="kopt" data-u="3" data-q="4" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Mengadakan acara besar bersama rekan guru setiap bulan</div><div class="kopt" data-u="3" data-q="4" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Hal-hal kecil yang konsisten seperti ucapan terima kasih spesifik</div><div class="kopt" data-u="3" data-q="4" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Menghindari konflik dengan cara tidak pernah berbeda pendapat</div><div class="kopt" data-u="3" data-q="4" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Menunggu orang lain yang lebih dulu mengulurkan tangan</div></div><button class="btnp" onclick="cekK(3)" style="margin-top:4px">Periksa jawaban saya</button>
+<div class="hkuis" id="u3-hk"></div></div></div><div class="navb">
+<button class="bsec" id="u3-prev" style="visibility:hidden" onclick="navC(3,curC[3]-1)">← Sebelumnya</button>
+<span class="navinf" id="u3-ni">Komponen 1 dari 5</span>
+<button class="btnp" id="u3-next" onclick="handleN(3)" style="background:#1A7A5E">Berikutnya →</button></div>
+</div></div>
+
+<!-- UNIT 4 -->
+<div id="sc-u4" class="sc"><div class="app">
+<button class="bbk" onclick="goMenu()">← Menu Unit</button>
+<div class="uhdr" style="background:#0C447C">
+  <div class="ubadge"><div class="udlbl">M</div><div class="udunit">Unit 4</div></div>
+  <div><div class="uhtit">Meaning</div><div class="uhsub">Menemukan makna dan tujuan profesi guru TK · Sulawesi Tenggara</div></div>
+</div>
+<div class="pdots" style="--uc:#0C447C"><div class="pd  done" id="u4-pd0"></div><div class="pd" id="u4-pd1"></div><div class="pd" id="u4-pd2"></div><div class="pd" id="u4-pd3"></div><div class="pd" id="u4-pd4"></div><span class="plbl" id="u4-plbl">1 dari 5</span></div>
+<div class="cnav"><button class="cbtn active" data-u="4" data-c="0" onclick="navC(4,0)">🎯 Tujuan</button><button class="cbtn" data-u="4" data-c="1" onclick="navC(4,1)">📖 Materi</button><button class="cbtn" data-u="4" data-c="2" onclick="navC(4,2)">💬 Kisah</button><button class="cbtn" data-u="4" data-c="3" onclick="navC(4,3)">✏️ Aktivitas</button><button class="cbtn" data-u="4" data-c="4" onclick="navC(4,4)">❓ Kuis</button></div>
+<div class="comp active" id="u4-c0"><div class="card">
+<div class="clbl" style="color:#0C447C">Komponen 1</div><div class="ctit">Tujuan pembelajaran</div>
+<ul class="tl"><li class="ti"><span class="tn" style="background:#0C447C">1</span><span>Memahami konsep meaning (makna) sebagai dimensi penting dalam kesejahteraan.</span></li><li class="ti"><span class="tn" style="background:#0C447C">2</span><span>Mengenali sumber-sumber makna yang sudah hadir dalam pekerjaan dan kehidupan Anda.</span></li><li class="ti"><span class="tn" style="background:#0C447C">3</span><span>Menghubungkan nilai-nilai pribadi dengan identitas profesional sebagai guru TK.</span></li><li class="ti"><span class="tn" style="background:#0C447C">4</span><span>Memperkuat rasa tujuan (sense of purpose) yang mendukung ketahanan jangka panjang.</span></li></ul>
+</div><div class="ibar" style="background:#E6F1FB;color:#0C447C">⏱ Estimasi waktu: 30–45 menit · Unit ini mungkin yang paling dalam secara emosional</div></div>
+
+<div class="comp" id="u4-c1"><div class="card">
+<div class="clbl" style="color:#0C447C">Komponen 2</div><div class="ctit">Apa itu meaning dalam PERMA?</div>
+<p class="bt">Ada satu pertanyaan sederhana yang sering mengubah segalanya: Mengapa saya masih di sini? Mengapa setiap pagi saya tetap berangkat mengajar meski gaji tidak besar dan tantangan tidak pernah habis? Jawaban atas pertanyaan itulah yang disebut meaning — makna.</p>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Tiga sumber makna guru TK (klik untuk detail)</div>
+<div class="mkngrid" id="u4-mkn"><div class="mknc active" data-m="0" onclick="pilMkn(this)"><div class="mkni">🤲</div><div class="mknt" style="color:#0C447C">Kontribusi</div></div><div class="mknc" data-m="1" onclick="pilMkn(this)"><div class="mkni">❤️</div><div class="mknt" style="color:#0C447C">Nilai</div></div><div class="mknc" data-m="2" onclick="pilMkn(this)"><div class="mkni">👤</div><div class="mknt" style="color:#0C447C">Identitas</div></div></div>
+<div class="mkndet" id="u4-mknd" style="background:#E6F1FB;color:#0C447C">Makna dari kontribusi: dampak nyata yang Anda berikan pada perkembangan anak usia dini — fondasi yang akan mereka bawa seumur hidup. 90% perkembangan otak terjadi sebelum usia 5 tahun.</div>
+</div>
+<div class="fbox"><div class="fbl">🏃 Self-Care Fisik · Merawat tubuh adalah bagian dari menghormati panggilan</div>
+<div class="fbt">Guru yang sangat mencintai pekerjaannya sering mengorbankan kebutuhan fisik. Padahal tubuh yang tidak dirawat akan menggerus kapasitas untuk menjalankan panggilan itu sendiri.</div>
+<div class="fti">✓ Jadwalkan pemeriksaan kesehatan rutin minimal satu kali per semester.</div>
+<div class="fti">✓ Perlakukan kebutuhan tidur, makan, dan gerak Anda seserius kebutuhan anak didik.</div></div></div>
+
+<div class="comp" id="u4-c2"><div class="card">
+<div class="clbl" style="color:#0C447C">Komponen 3</div><div class="ctit">Kisah nyata dari lapangan</div>
+<div class="ktit" style="color:#0C447C">Kisah 1 · Lebih dari gaji — tentang amal jariyah</div>
+<div class="qbox" style="border-left:3px solid #0C447C;background:#E6F1FB">
+<div class="qt">"Banyak sedikitnya bukan tentang apa yang bisa kita dapatkan, tetapi tentang apa yang bisa kita berikan. Amal jariyah yang kita dapatkan dari mereka — itu anak-anak dari yang tidak bisa memegang pensil jadi tahu, bisa pegang pensil — Itu Masyaallah banget loh. Dari dasarnya itu anak-anak kita yang memberikan stimulus ke mereka."</div>
+<div class="qa" style="color:#0C447C">— Ibu S., Kepala Sekolah TK, wilayah pesisir Sulawesi Tenggara</div></div>
+<div class="ktit" style="color:#0C447C;margin-top:1rem">Kisah 2 · Panggilan hati, bukan sekadar pekerjaan</div>
+<div class="qbox" style="border-left:3px solid #0C447C;background:#E6F1FB">
+<div class="qt">"Saya merasa bersyukur dan bangga jadi guru TK. Dan justru di situlah letak keindahannya. Saya merasa ini adalah panggilan hati, bukan sekadar pekerjaan. Peran saya bukan hanya mengajar, tetapi juga bagaimana membentuk karakter anak-anak didik saya di usia emas mereka."</div>
+<div class="qa" style="color:#0C447C">— Ibu F., guru TK, 5 tahun mengabdi, wilayah pertambangan Sulawesi Tenggara</div></div>
+<div class="ktit" style="color:#0C447C;margin-top:1rem">Kisah 3 · Menyatu dengan profesi selama puluhan tahun</div>
+<div class="qbox" style="border-left:3px solid #0C447C;background:#E6F1FB">
+<div class="qt">"Saya jalani kembali. Ternyata saya lebih senang mengajar di TK dibanding kerja tambang, walaupun dari sisi gaji lebih banyak di sana. Saya sudah menyatu dengan profesi ini guru TK ini. Menyatu. Jadi mau seberat apa juga tantangannya mau apa, saya tetap lakukan."</div>
+<div class="qa" style="color:#0C447C">— Ibu N.H., guru TK, 22 tahun mengabdi, wilayah pertambangan Sulawesi Tenggara</div></div>
+</div></div>
+
+<div class="comp" id="u4-c3"><div class="card">
+<div class="clbl" style="color:#0C447C">Komponen 4</div><div class="ctit">Aktivitas &amp; refleksi</div>
+<div class="ktit">Aktivitas 1 · Pernyataan misi pribadi saya</div>
+<div class="misibox"><div class="misihdr" style="background:#0C447C"><div class="misit">Pernyataan misi pribadi saya sebagai guru TK</div></div>
+<div class="misibody">
+<div class="misirow"><span class="misil" style="color:#0C447C">Saya mengajar karena...</span><input type="text" id="u4-m1" placeholder="alasan terdalam Anda..."></div>
+<div class="misirow"><span class="misil" style="color:#0C447C">Yang paling bermakna...</span><input type="text" id="u4-m2" placeholder="dari pekerjaan saya adalah..."></div>
+<div class="misirow"><span class="misil" style="color:#0C447C">Nilai terpenting saya...</span><input type="text" id="u4-m3" placeholder="dalam mengajar adalah..."></div>
+<div><div style="font-size:13px;font-weight:700;color:#0C447C;margin-bottom:3px">Misi saya dalam satu kalimat:</div><input type="text" style="width:100%;padding:6px 7px;border:1px solid #E0E0E0;border-radius:6px;font-size:14px;font-family:inherit" id="u4-misi" placeholder="Saya adalah guru TK yang ..., agar ..."></div>
+</div></div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 2 · Koleksi tiga momen bermakna</div>
+<div class="ri"><div class="rq">Momen 1 — cerita singkat dan mengapa bermakna:</div><textarea id="u4-mom1" rows="3" placeholder="Ceritakan..."></textarea></div>
+<div class="ri"><div class="rq">Momen 2 — cerita singkat dan mengapa bermakna:</div><textarea id="u4-mom2" rows="3" placeholder="Ceritakan..."></textarea></div>
+<div class="ri"><div class="rq">Momen 3 — cerita singkat dan mengapa bermakna:</div><textarea id="u4-mom3" rows="3" placeholder="Ceritakan..."></textarea></div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 3 · Refleksi kisah nyata</div>
+<div class="ri"><div class="rq">Bagaimana Anda memaknai dampak jangka panjang dari apa yang Anda lakukan setiap hari?</div><textarea id="u4-r1" rows="3" placeholder="Jawaban Anda..."></textarea></div>
+<div class="ri"><div class="rq">Apa yang membuat Anda tetap memilih profesi ini meski ada tantangan berat?</div><textarea id="u4-r2" rows="3" placeholder="Jawaban Anda..."></textarea></div>
+<div style="margin-top:1rem">
+<button class="sbtn" onclick="doSalin(4)">📋 Salin semua jawaban saya</button>
+<div class="kfm" id="u4-kfm">✅ Jawaban berhasil disalin! Tempel di aplikasi catatan Anda.</div></div></div></div>
+<div class="comp" id="u4-c4"><div class="card"><div class="clbl" style="color:#0C447C">Komponen 5</div><div class="ctit">Kuis formatif</div>
+<p class="bt">Pilih jawaban yang paling tepat. Semua jawaban ada dalam materi di atas.</p>
+<div class="ki"><div class="kq">1. Dalam Model PERMA, dimensi "M" (Meaning) merujuk pada:</div><div class="kopt" data-u="4" data-q="0" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Motivasi finansial yang mendorong guru untuk tetap bekerja</div><div class="kopt" data-u="4" data-q="0" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Perasaan bahwa pekerjaan kita memiliki nilai dan tujuan yang lebih besar dari diri kita sendiri</div><div class="kopt" data-u="4" data-q="0" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Metode mengajar yang inovatif dan kreatif</div><div class="kopt" data-u="4" data-q="0" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Manajemen waktu yang efektif dalam pekerjaan</div></div><div class="ki"><div class="kq">2. Tiga sumber makna dalam kehidupan guru TK menurut materi ini adalah:</div><div class="kopt" data-u="4" data-q="1" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Gaji, fasilitas, dan pengakuan masyarakat</div><div class="kopt" data-u="4" data-q="1" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Makna dari kontribusi, nilai, dan identitas profesional</div><div class="kopt" data-u="4" data-q="1" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Pengalaman kerja, pendidikan formal, dan sertifikasi</div><div class="kopt" data-u="4" data-q="1" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Dukungan keluarga, rekan kerja, dan kepala sekolah</div></div><div class="ki"><div class="kq">3. Ibu S. dalam kisah nyata ini menemukan makna terdalamnya melalui konsep:</div><div class="kopt" data-u="4" data-q="2" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Kenaikan gaji dan tunjangan profesi</div><div class="kopt" data-u="4" data-q="2" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Pengakuan dari masyarakat atas profesi guru TK</div><div class="kopt" data-u="4" data-q="2" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Amal jariyah — dampak jangka panjang yang ditanamkan dalam diri setiap anak</div><div class="kopt" data-u="4" data-q="2" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Prestasi akademik anak-anak di jenjang berikutnya</div></div><div class="ki"><div class="kq">4. Ibu N.H. kembali mengajar setelah dua tahun di tambang meski gajinya lebih kecil. Ini menggambarkan:</div><div class="kopt" data-u="4" data-q="3" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Pekerjaan di tambang tidak cocok untuk perempuan</div><div class="kopt" data-u="4" data-q="3" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Gaji besar tidak selalu membuat seseorang bahagia dan bermakna</div><div class="kopt" data-u="4" data-q="3" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Guru TK mendapat tunjangan khusus yang lebih besar dari pekerja tambang</div><div class="kopt" data-u="4" data-q="3" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Lingkungan tambang tidak aman untuk bekerja</div></div><div class="ki"><div class="kq">5. Cara merawat makna yang paling mudah dilakukan setiap hari menurut materi ini adalah:</div><div class="kopt" data-u="4" data-q="4" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Mengikuti seminar nasional tentang pendidikan anak usia dini</div><div class="kopt" data-u="4" data-q="4" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Meminta penghargaan formal dari kepala sekolah setiap bulan</div><div class="kopt" data-u="4" data-q="4" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Menyimpan catatan momen bermakna dan membacanya kembali saat kehilangan arah</div><div class="kopt" data-u="4" data-q="4" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Mencari pekerjaan lain yang lebih dihargai secara sosial</div></div><button class="btnp" onclick="cekK(4)" style="margin-top:4px">Periksa jawaban saya</button>
+<div class="hkuis" id="u4-hk"></div></div></div><div class="navb">
+<button class="bsec" id="u4-prev" style="visibility:hidden" onclick="navC(4,curC[4]-1)">← Sebelumnya</button>
+<span class="navinf" id="u4-ni">Komponen 1 dari 5</span>
+<button class="btnp" id="u4-next" onclick="handleN(4)" style="background:#0C447C">Berikutnya →</button></div>
+</div></div>
+
+<!-- UNIT 5 -->
+<div id="sc-u5" class="sc"><div class="app">
+<button class="bbk" onclick="goMenu()">← Menu Unit</button>
+<div class="uhdr" style="background:#27500A">
+  <div class="ubadge"><div class="udlbl">A</div><div class="udunit">Unit 5</div></div>
+  <div><div class="uhtit">Accomplishment</div><div class="uhsub">Menghargai dan merayakan pencapaian diri · Sulawesi Tenggara</div></div>
+</div>
+<div class="pdots" style="--uc:#27500A"><div class="pd  done" id="u5-pd0"></div><div class="pd" id="u5-pd1"></div><div class="pd" id="u5-pd2"></div><div class="pd" id="u5-pd3"></div><div class="pd" id="u5-pd4"></div><span class="plbl" id="u5-plbl">1 dari 5</span></div>
+<div class="cnav"><button class="cbtn active" data-u="5" data-c="0" onclick="navC(5,0)">🎯 Tujuan</button><button class="cbtn" data-u="5" data-c="1" onclick="navC(5,1)">📖 Materi</button><button class="cbtn" data-u="5" data-c="2" onclick="navC(5,2)">💬 Kisah</button><button class="cbtn" data-u="5" data-c="3" onclick="navC(5,3)">✏️ Aktivitas</button><button class="cbtn" data-u="5" data-c="4" onclick="navC(5,4)">❓ Kuis</button></div>
+<div class="comp active" id="u5-c0"><div class="card">
+<div class="clbl" style="color:#27500A">Komponen 1</div><div class="ctit">Tujuan pembelajaran</div>
+<ul class="tl"><li class="ti"><span class="tn" style="background:#27500A">1</span><span>Memahami konsep accomplishment dan perannya dalam kesejahteraan guru TK.</span></li><li class="ti"><span class="tn" style="background:#27500A">2</span><span>Mengenali pencapaian-pencapaian diri yang sering tidak disadari dalam keseharian.</span></li><li class="ti"><span class="tn" style="background:#27500A">3</span><span>Membangun kebiasaan menghargai kemajuan kecil sebagai bagian dari self-care.</span></li><li class="ti"><span class="tn" style="background:#27500A">4</span><span>Melepaskan kebiasaan meremehkan diri dan menggantinya dengan apresiasi diri yang sehat.</span></li></ul>
+</div><div class="ibar" style="background:#EAF3DE;color:#27500A">⏱ Estimasi waktu: 30–45 menit</div></div>
+
+<div class="comp" id="u5-c1"><div class="card">
+<div class="clbl" style="color:#27500A">Komponen 2</div><div class="ctit">Pencapaian apa yang sering Anda lewati begitu saja?</div>
+<p class="bt">Kapan terakhir kali Anda berkata kepada diri sendiri: "Saya sudah melakukan sesuatu yang baik hari ini"? Bagi banyak guru TK, pertanyaan ini sulit dijawab — bukan karena tidak ada yang dicapai, tetapi karena terbiasa melewati pencapaian tanpa memberikan pengakuan sedikit pun.</p>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Pencapaian Anda (centang yang sudah Anda capai)</div>
+<div class="ptabw">
+<button class="ptb active" data-p="0" onclick="pilPtab(this)">Profesional</button>
+<button class="ptb" data-p="1" onclick="pilPtab(this)">Personal</button></div>
+<div class="pnl show" id="u5-pp0"><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Anak yang akhirnya bisa menggunting sendiri</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Kelas yang berjalan kondusif hari ini</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Media pembelajaran baru yang berhasil dibuat</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Orang tua yang mulai aktif berkomunikasi</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Satu RPP yang diselesaikan tepat waktu</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Anak yang berhenti tantrum setelah Anda dekati</div></div>
+<div class="pnl" id="u5-pp1"><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Berangkat sekolah meski badan lelah</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Tetap sabar menghadapi hari yang berat</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Menyeimbangkan pekerjaan dan keluarga</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Tidak membawa beban kerja ke rumah hari ini</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Meminta bantuan saat membutuhkan</div><div class="peni" onclick="ckPen(this)"><span class="pck"></span>Meluangkan waktu istirahat untuk diri sendiri</div></div>
+<div class="penr" id="u5-penr"></div>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Hambatan mengapresiasi diri (klik untuk solusi)</div>
+<div class="hmbgrid" id="u5-hmb"><div class="hmbc active" data-h="0" onclick="pilHmb(this)"><div class="hmbt" style="color:#27500A">Standar terlalu tinggi</div><div class="hmbd">Membandingkan dengan guru ideal</div></div><div class="hmbc" data-h="1" onclick="pilHmb(this)"><div class="hmbt" style="color:#27500A">Kebiasaan meremehkan</div><div class="hmbd">Menganggap pencapaian kecil tidak berarti</div></div><div class="hmbc" data-h="2" onclick="pilHmb(this)"><div class="hmbt" style="color:#27500A">Self-permission barrier</div><div class="hmbd">Hambatan izin diri — merasa tidak berhak bangga</div></div><div class="hmbc" data-h="3" onclick="pilHmb(this)"><div class="hmbt" style="color:#27500A">Budaya merendah</div><div class="hmbd">Norma sosial selalu rendah hati</div></div></div>
+<div class="hmbdet" id="u5-hmbd" style="background:#EAF3DE;color:#27500A">Solusi: tetapkan standar yang kontekstual — sesuai kondisi nyata Anda, bukan kondisi ideal. Guru di wilayah terbatas yang mengajar dengan baik sudah melakukan sesuatu yang luar biasa.</div>
+</div>
+<div class="fbox"><div class="fbl">🏃 Self-Care Fisik · Merayakan pencapaian fisik yang sering tidak disadari</div>
+<div class="fbt">Pencapaian fisik guru TK sering tidak dihitung — padahal sangat nyata. Berangkat mengajar meski badan tidak fit, berdiri aktif berjam-jam bersama anak-anak — semua ini layak diapresiasi.</div>
+<div class="fti">✓ Tambahkan "pencapaian fisik" dalam catatan harian: "Hari ini saya berhasil makan siang dengan tenang."</div>
+<div class="fti">✓ Tetapkan satu tujuan kesehatan fisik kecil per bulan dan rayakan ketika berhasil.</div></div></div>
+
+<div class="comp" id="u5-c2"><div class="card">
+<div class="clbl" style="color:#27500A">Komponen 3</div><div class="ctit">Kisah nyata dari lapangan</div>
+<div class="ktit" style="color:#27500A">Kisah 1 · Ketika menulis nama sendiri menjadi keajaiban</div>
+<div class="qbox" style="border-left:3px solid #27500A;background:#EAF3DE">
+<div class="qt">"Melihat anak yang awalnya belum bisa memegang pensil, lalu perlahan bisa menulis namanya sendiri — itu menjadi kebahagiaan tersendiri. Walaupun tantangannya juga banyak, tapi lihat senyum dan ketika dipeluk anak-anak itu bikin saya rasa ini pekerjaan berarti sekali."</div>
+<div class="qa" style="color:#27500A">— Ibu R., guru TK, 4 tahun mengabdi, wilayah pesisir Sulawesi Tenggara</div></div>
+<div class="ktit" style="color:#27500A;margin-top:1rem">Kisah 2 · Kebahagiaan dari hal-hal kecil yang tak ternilai</div>
+<div class="qbox" style="border-left:3px solid #27500A;background:#EAF3DE">
+<div class="qt">"Momen-momen kecil seperti melihat mereka berhasil menulis huruf pertama atau berbagi dengan teman, memberikan kebahagiaan tersendiri. Meski kadang melelahkan, saya merasa ini pekerjaan sangat bermakna dan memberi dampak besar bagi saya pribadi sebagai pendidik."</div>
+<div class="qa" style="color:#27500A">— Ibu F., guru TK, 5 tahun mengabdi, wilayah pertambangan Sulawesi Tenggara</div></div>
+<div class="ktit" style="color:#27500A;margin-top:1rem">Kisah 3 · Guru TK memberi lebih dari yang terlihat</div>
+<div class="qbox" style="border-left:3px solid #27500A;background:#EAF3DE">
+<div class="qt">"Kami memang guru TKji. Tapi kalau mau dibandingkan dengan guru-guru tingkat SD, SMP — kita ini lebih banyak dampaknya ke anak-anak. Bagaimana hasilnya di SMA, kita bisa lihat dari waktu fase fondasinya. Dari dasarnya itu anak-anak kita yang memberikan stimulus ke mereka."</div>
+<div class="qa" style="color:#27500A">— Ibu S., Kepala Sekolah TK, wilayah pesisir Sulawesi Tenggara</div></div>
+</div></div>
+
+<div class="comp" id="u5-c3"><div class="card">
+<div class="clbl" style="color:#27500A">Komponen 4</div><div class="ctit">Aktivitas &amp; refleksi</div>
+<div class="ktit">Aktivitas 1 · Inventaris pencapaian saya</div>
+<div class="invgrid">
+<div class="invc"><div class="invhdr" style="background:#27500A">Minggu ini</div><div class="invbody"><textarea class="invi" id="u5-i1a" rows="2" placeholder="1. ..."></textarea><textarea class="invi" id="u5-i1b" rows="2" placeholder="2. ..."></textarea><textarea class="invi" id="u5-i1c" rows="2" style="margin-bottom:0" placeholder="3. ..."></textarea></div></div>
+<div class="invc"><div class="invhdr" style="background:#27500A">Bulan ini</div><div class="invbody"><textarea class="invi" id="u5-i2a" rows="2" placeholder="1. ..."></textarea><textarea class="invi" id="u5-i2b" rows="2" placeholder="2. ..."></textarea><textarea class="invi" id="u5-i2c" rows="2" style="margin-bottom:0" placeholder="3. ..."></textarea></div></div>
+<div class="invc"><div class="invhdr" style="background:#27500A">Sepanjang karir</div><div class="invbody"><textarea class="invi" id="u5-i3a" rows="2" placeholder="1. ..."></textarea><textarea class="invi" id="u5-i3b" rows="2" placeholder="2. ..."></textarea><textarea class="invi" id="u5-i3c" rows="2" style="margin-bottom:0" placeholder="3. ..."></textarea></div></div>
+</div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 2 · Surat untuk diri sendiri</div>
+<div class="surbox"><div class="surhdr" style="background:#27500A"><div class="surhdt">Kepada diriku sendiri, seorang guru TK yang luar biasa...</div></div>
+<div class="surbody"><textarea id="u5-surat" rows="5" placeholder="Tuliskan apresiasi Anda di sini..."></textarea></div>
+<div class="surft" style="color:#27500A">Dengan bangga dan penuh kasih sayang, — Saya sendiri</div></div>
+<div class="ktit" style="margin-top:.75rem">Aktivitas 3 · Refleksi kisah nyata</div>
+<div class="ri"><div class="rq">Pernahkah ada perkembangan anak yang membuat Anda merasa sangat bangga? Ceritakan.</div><textarea id="u5-r1" rows="3" placeholder="Ceritakan..."></textarea></div>
+<div class="ri"><div class="rq">Satu hal tentang diri Anda sebagai guru TK yang ingin Anda apresiasi hari ini:</div><textarea id="u5-r2" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div style="margin-top:1rem">
+<button class="sbtn" onclick="doSalin(5)">📋 Salin semua jawaban saya</button>
+<div class="kfm" id="u5-kfm">✅ Jawaban berhasil disalin! Tempel di aplikasi catatan Anda.</div></div></div></div>
+<div class="comp" id="u5-c4"><div class="card"><div class="clbl" style="color:#27500A">Komponen 5</div><div class="ctit">Kuis formatif</div>
+<p class="bt">Pilih jawaban yang paling tepat. Semua jawaban ada dalam materi di atas.</p>
+<div class="ki"><div class="kq">1. Dalam Model PERMA, dimensi "A" (Accomplishment) mencakup:</div><div class="kopt" data-u="5" data-q="0" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Kemampuan akademik guru TK dalam mengajar mata pelajaran tertentu</div><div class="kopt" data-u="5" data-q="0" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Pencapaian dalam seluruh spektrumnya — dari yang besar hingga kecil — yang diakui dan diapresiasi secara sadar</div><div class="kopt" data-u="5" data-q="0" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Administrasi sekolah yang tertib dan teratur</div><div class="kopt" data-u="5" data-q="0" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Aktivitas fisik yang dilakukan guru TK setiap hari</div></div><div class="ki"><div class="kq">2. Self-permission barrier dalam materi ini adalah hambatan berupa:</div><div class="kopt" data-u="5" data-q="1" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Tidak memiliki waktu untuk menulis jurnal pencapaian</div><div class="kopt" data-u="5" data-q="1" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Kesulitan memberikan izin pada diri sendiri untuk merasa bangga — merasa tidak pantas atau tidak berhak</div><div class="kopt" data-u="5" data-q="1" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Tidak mendapat penghargaan dari kepala sekolah</div><div class="kopt" data-u="5" data-q="1" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Terlalu sibuk dengan administrasi sehingga lupa merayakan pencapaian</div></div><div class="ki"><div class="kq">3. Ibu R. dalam kisah nyata ini menemukan rasa pencapaian melalui:</div><div class="kopt" data-u="5" data-q="2" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Kenaikan gaji dan tunjangan profesi</div><div class="kopt" data-u="5" data-q="2" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Penghargaan guru teladan dari dinas pendidikan</div><div class="kopt" data-u="5" data-q="2" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Melihat anak yang akhirnya bisa menulis namanya sendiri setelah dibimbing</div><div class="kopt" data-u="5" data-q="2" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Berhasil menyelesaikan semua laporan administrasi tepat waktu</div></div><div class="ki"><div class="kq">4. Cara paling sederhana merayakan pencapaian kecil setiap hari yang disarankan dalam materi ini:</div><div class="kopt" data-u="5" data-q="3" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Mengadakan pesta kecil bersama rekan guru setiap minggu</div><div class="kopt" data-u="5" data-q="3" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Meminta sertifikat penghargaan dari kepala sekolah setiap bulan</div><div class="kopt" data-u="5" data-q="3" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Menulis satu hal yang berhasil dilakukan dengan baik setiap pulang sekolah</div><div class="kopt" data-u="5" data-q="3" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Mengunggah pencapaian di media sosial agar diketahui banyak orang</div></div><div class="ki"><div class="kq">5. Apresiasi diri yang sehat berbeda dari kesombongan karena:</div><div class="kopt" data-u="5" data-q="4" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Apresiasi diri dilakukan diam-diam tanpa diketahui orang lain</div><div class="kopt" data-u="5" data-q="4" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Apresiasi diri adalah pengakuan jujur atas kerja keras nyata untuk diri sendiri, bukan untuk dipamerkan</div><div class="kopt" data-u="5" data-q="4" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Apresiasi diri hanya dilakukan oleh guru berpengalaman lebih dari 10 tahun</div><div class="kopt" data-u="5" data-q="4" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Apresiasi diri membutuhkan validasi dari orang lain sebelum dilakukan</div></div><button class="btnp" onclick="cekK(5)" style="margin-top:4px">Periksa jawaban saya</button>
+<div class="hkuis" id="u5-hk"></div></div></div><div class="navb">
+<button class="bsec" id="u5-prev" style="visibility:hidden" onclick="navC(5,curC[5]-1)">← Sebelumnya</button>
+<span class="navinf" id="u5-ni">Komponen 1 dari 5</span>
+<button class="btnp" id="u5-next" onclick="handleN(5)" style="background:#27500A">Berikutnya →</button></div>
+</div></div>
+
+<!-- UNIT 6 -->
+<div id="sc-u6" class="sc"><div class="app">
+<button class="bbk" onclick="goMenu()">← Menu Unit</button>
+<div class="uhdr" style="background:#534AB7">
+  <div class="ubadge"><div class="udlbl">★</div><div class="udunit">Unit 6</div></div>
+  <div><div class="uhtit">Self-Care Plan</div><div class="uhsub">Menyusun rencana self-care personal yang berkelanjutan · Sulawesi Tenggara</div></div>
+</div>
+<div class="pdots" style="--uc:#534AB7"><div class="pd  done" id="u6-pd0"></div><div class="pd" id="u6-pd1"></div><div class="pd" id="u6-pd2"></div><div class="pd" id="u6-pd3"></div><div class="pd" id="u6-pd4"></div><span class="plbl" id="u6-plbl">1 dari 5</span></div>
+<div class="cnav"><button class="cbtn active" data-u="6" data-c="0" onclick="navC(6,0)">🎯 Tujuan</button><button class="cbtn" data-u="6" data-c="1" onclick="navC(6,1)">📖 Materi</button><button class="cbtn" data-u="6" data-c="2" onclick="navC(6,2)">💬 Kisah</button><button class="cbtn" data-u="6" data-c="3" onclick="navC(6,3)">✏️ Aktivitas</button><button class="cbtn" data-u="6" data-c="4" onclick="navC(6,4)">❓ Kuis</button></div>
+<div class="comp active" id="u6-c0"><div class="card">
+<div class="clbl" style="color:#534AB7">Komponen 1</div><div class="ctit">Tujuan pembelajaran</div>
+<ul class="tl"><li class="ti"><span class="tn" style="background:#534AB7">1</span><span>Merangkum pemahaman dari kelima dimensi PERMA dalam satu kerangka utuh.</span></li><li class="ti"><span class="tn" style="background:#534AB7">2</span><span>Menyusun Self-Care Plan personal yang realistis, kontekstual, dan dapat dijalankan sehari-hari.</span></li><li class="ti"><span class="tn" style="background:#534AB7">3</span><span>Menetapkan satu komitmen konkret untuk setiap dimensi PERMA.</span></li><li class="ti"><span class="tn" style="background:#534AB7">4</span><span>Mengidentifikasi hambatan dan solusi dalam menjalankan self-care secara berkelanjutan.</span></li></ul>
+</div><div class="ibar" style="background:#EEEDFE;color:#3C3489">⏱ Estimasi waktu: 40–50 menit · Unit terakhir dan terpenting</div></div>
+
+<div class="comp" id="u6-c1"><div class="card">
+<div class="clbl" style="color:#534AB7">Komponen 2</div><div class="ctit">Mengintegrasikan PERMA dalam self-care harian</div>
+<p class="bt">Anda telah menyelesaikan perjalanan melalui lima dimensi PERMA. Kini saatnya semua pemahaman itu diterjemahkan menjadi tindakan nyata dalam keseharian — sebuah rencana yang koheren (saling terhubung), personal, dan kontekstual.</p>
+<div class="ctit" style="font-size:16px;margin-top:.75rem">Prinsip Self-Care Plan yang baik (klik untuk penjelasan)</div>
+<div style="margin:.5rem 0"><div class="prrow" onclick="togPr(this)"><div class="prhdr"><div class="prbadge" style="background:#534AB7">✓</div><div class="prtit">Realistis</div><span style="font-size:13px;color:#999">▾</span></div><div class="prbody">Sesuai dengan waktu, energi, dan kondisi nyata Anda — bukan kondisi ideal. Self-care yang realistis jauh lebih berdampak dari rencana ambisius yang tidak dijalankan.</div></div><div class="prrow" onclick="togPr(this)"><div class="prhdr"><div class="prbadge" style="background:#1A7A5E">📍</div><div class="prtit">Kontekstual</div><span style="font-size:13px;color:#999">▾</span></div><div class="prbody">Mempertimbangkan tantangan spesifik wilayah pesisir dan pertambangan Sulawesi Tenggara — jarak, cuaca, keterbatasan fasilitas, dan beban ganda.</div></div><div class="prrow" onclick="togPr(this)"><div class="prhdr"><div class="prbadge" style="background:#B7610A">↑</div><div class="prtit">Bertahap</div><span style="font-size:13px;color:#999">▾</span></div><div class="prbody">Mulai dari langkah kecil yang bisa langsung dilakukan minggu ini. Satu kebiasaan kecil yang konsisten lebih kuat dari sepuluh resolusi yang tidak dijalankan.</div></div><div class="prrow" onclick="togPr(this)"><div class="prhdr"><div class="prbadge" style="background:#0C447C">⟳</div><div class="prtit">Fleksibel</div><span style="font-size:13px;color:#999">▾</span></div><div class="prbody">Bisa disesuaikan ketika kondisi berubah, tanpa rasa bersalah jika ada hari yang tidak sesuai rencana.</div></div><div class="prrow" onclick="togPr(this)"><div class="prhdr"><div class="prbadge" style="background:#27500A">∞</div><div class="prtit">Berkelanjutan</div><span style="font-size:13px;color:#999">▾</span></div><div class="prbody">Dirancang untuk jangka panjang — bukan hanya selama mengerjakan modul ini. Self-care yang berkelanjutan menjadi bagian dari identitas Anda.</div></div></div>
+<div class="hbox" style="background:#EEEDFE;color:#3C3489"><div class="hbl">Ibu S.D., guru TK Sulawesi Tenggara:</div>
+<div class="hbt" style="font-style:italic">"Yang paling dibutuhkan guru TK adalah kombinasi pengetahuan, keterampilan, dukungan dari berbagai pihak, serta kesadaran akan pentingnya merawat diri sendiri."</div></div>
+</div></div>
+
+<div class="comp" id="u6-c2"><div class="card">
+<div class="clbl" style="color:#534AB7">Komponen 3 · Rangkuman Perjalanan</div><div class="ctit">Sebelum menyusun rencana, lihat kembali perjalanan Anda</div>
+<p class="bt">Jawab pertanyaan-pertanyaan berikut berdasarkan pengalaman Anda melalui 5 unit sebelumnya:</p>
+<div class="ri"><div class="rq">Unit yang paling berkesan bagi saya adalah Unit .... karena:</div><textarea id="u6-rv1" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div class="ri"><div class="rq">Pemahaman baru terpenting yang saya dapatkan dari seluruh modul ini:</div><textarea id="u6-rv2" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div class="ri"><div class="rq">Dimensi PERMA yang paling perlu saya perkuat adalah dimensi .... karena:</div><textarea id="u6-rv3" rows="3" placeholder="Tuliskan..."></textarea></div>
+<div class="ri"><div class="rq">Satu kebiasaan self-care yang sudah mulai saya coba sejak membaca modul ini:</div><textarea id="u6-rv4" rows="3" placeholder="Sekecil apa pun, tuliskan..."></textarea></div>
+</div></div>
+
+<div class="comp" id="u6-c3"><div class="card">
+<div class="clbl" style="color:#534AB7">Komponen 4 · Aktivitas Utama</div><div class="ctit">Self-Care Plan pribadi saya</div>
+<p class="bt">Isi setiap dimensi dengan rencana yang REALISTIS dan bisa dimulai minggu ini. Pantau kelengkapan Anda di progress bar bawah.</p>
+<div class="plsec"><div class="plhdr"><div class="plbadge" style="background:#C0392B">P</div><div class="pltit">Positive Emotion</div></div>
+<div class="plinp"><div class="rl">Kebiasaan emosi positif yang akan saya lakukan setiap hari:</div><textarea id="u6-pe1" rows="2" placeholder="Contoh: jurnal syukur 3 hal sebelum tidur..." oninput="updPlan()"></textarea>
+<div class="rl">Jika saya sangat tertekan, saya akan:</div><textarea id="u6-pe2" rows="2" placeholder="Contoh: tarik napas, ingat senyum anak-anak..." oninput="updPlan()"></textarea></div></div><div class="plsec"><div class="plhdr"><div class="plbadge" style="background:#B7610A">E</div><div class="pltit">Engagement</div></div>
+<div class="plinp"><div class="rl">Kekuatan unik saya yang akan lebih sering saya gunakan:</div><textarea id="u6-eng1" rows="2" placeholder="Contoh: kreativitas membuat media dari bahan alam..." oninput="updPlan()"></textarea>
+<div class="rl">Kegiatan yang paling membuat saya engaged:</div><textarea id="u6-eng2" rows="2" placeholder="Contoh: bercerita interaktif bersama anak-anak..." oninput="updPlan()"></textarea></div></div><div class="plsec"><div class="plhdr"><div class="plbadge" style="background:#1A7A5E">R</div><div class="pltit">Relationships</div></div>
+<div class="plinp"><div class="rl">Satu orang yang akan saya jaga relasi lebih konsisten:</div><textarea id="u6-rel1" rows="2" placeholder="Nama/inisial dan cara konkretnya..." oninput="updPlan()"></textarea>
+<div class="rl">Cara kecil merawat relasi setiap minggu:</div><textarea id="u6-rel2" rows="2" placeholder="Contoh: ucapkan terima kasih spesifik kepada satu rekan..." oninput="updPlan()"></textarea></div></div><div class="plsec"><div class="plhdr"><div class="plbadge" style="background:#0C447C">M</div><div class="pltit">Meaning</div></div>
+<div class="plinp"><div class="rl">Pernyataan misi pribadi saya (satu kalimat):</div><textarea id="u6-mea1" rows="2" placeholder="Saya adalah guru TK yang ..., agar ..." oninput="updPlan()"></textarea>
+<div class="rl">Cara saya memperbarui rasa makna saat jenuh:</div><textarea id="u6-mea2" rows="2" placeholder="Contoh: baca ulang koleksi momen bermakna saya..." oninput="updPlan()"></textarea></div></div><div class="plsec"><div class="plhdr"><div class="plbadge" style="background:#27500A">A</div><div class="pltit">Accomplishment</div></div>
+<div class="plinp"><div class="rl">Cara saya merayakan pencapaian kecil setiap hari:</div><textarea id="u6-acc1" rows="2" placeholder="Contoh: tulis satu hal yang berhasil saya lakukan..." oninput="updPlan()"></textarea>
+<div class="rl">Kalimat apresiasi untuk diri sendiri setiap malam:</div><textarea id="u6-acc2" rows="2" placeholder="Contoh: Hari ini aku sudah melakukan yang terbaik..." oninput="updPlan()"></textarea></div></div><div class="plsec"><div class="plhdr"><div class="plbadge" style="background:#2D6A4F">F</div><div class="pltit">Kesehatan Fisik</div></div>
+<div class="plinp"><div class="rl">Target tidur saya dan cara menjaganya:</div><textarea id="u6-fis1" rows="2" placeholder="Contoh: tidur sebelum pukul 22.00 minimal 4 hari/minggu..." oninput="updPlan()"></textarea>
+<div class="rl">Kebiasaan makan/gerak yang akan saya pertahankan:</div><textarea id="u6-fis2" rows="2" placeholder="Contoh: tidak melewatkan makan siang, peregangan 5 menit..." oninput="updPlan()"></textarea></div></div>
+<div class="plprog">
+<div class="plstat"><span>Kelengkapan rencana saya</span><span id="u6-pct">0%</span></div>
+<div class="plbar"><div class="plbarf" id="u6-pfill" style="width:0%"></div></div>
+<div class="plmsg" id="u6-pmsg">Mulai isi rencana Anda di atas...</div></div>
+<div style="margin-top:1rem">
+<button class="sbtn" onclick="doSalin(6)">📋 Salin semua jawaban saya</button>
+<div class="kfm" id="u6-kfm">✅ Jawaban berhasil disalin! Tempel di aplikasi catatan Anda.</div></div></div></div>
+<div class="comp" id="u6-c4"><div class="card"><div class="clbl" style="color:#534AB7">Komponen 5</div><div class="ctit">Kuis formatif</div>
+<p class="bt">Pilih jawaban yang paling tepat. Semua jawaban ada dalam materi di atas.</p>
+<div class="ki"><div class="kq">1. Alasan utama Self-Care Plan perlu mengintegrasikan kelima dimensi PERMA sekaligus adalah:</div><div class="kopt" data-u="6" data-q="0" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Karena modul ini memang dirancang untuk membahas semua dimensi PERMA</div><div class="kopt" data-u="6" data-q="0" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Karena kelima dimensi saling menguatkan — ketika satu melemah, ia akan memengaruhi dimensi lainnya</div><div class="kopt" data-u="6" data-q="0" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Karena penguji disertasi mengharuskan semua dimensi tercakup</div><div class="kopt" data-u="6" data-q="0" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Karena lebih mudah mengingat lima hal sekaligus</div></div><div class="ki"><div class="kq">2. Self-permission barrier yang disebut dalam materi ini merujuk pada:</div><div class="kopt" data-u="6" data-q="1" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Hambatan teknis dalam mengakses e-modul secara digital</div><div class="kopt" data-u="6" data-q="1" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Aturan sekolah yang melarang guru mengambil waktu istirahat</div><div class="kopt" data-u="6" data-q="1" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Kesulitan guru memberikan izin kepada diri sendiri untuk merawat diri karena merasa tidak berhak</div><div class="kopt" data-u="6" data-q="1" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Kurangnya izin dari kepala sekolah untuk mengikuti pelatihan</div></div><div class="ki"><div class="kq">3. Self-care bagi guru TK paling tepat dipahami sebagai:</div><div class="kopt" data-u="6" data-q="2" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Kegiatan mewah yang hanya bisa dilakukan guru dengan penghasilan tinggi</div><div class="kopt" data-u="6" data-q="2" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Kebutuhan profesional yang mendukung kemampuan guru memberikan yang terbaik bagi anak didiknya</div><div class="kopt" data-u="6" data-q="2" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Kewajiban yang dibebankan oleh kepala sekolah kepada semua guru TK</div><div class="kopt" data-u="6" data-q="2" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Aktivitas yang dilakukan hanya ketika guru sudah sangat kelelahan</div></div><div class="ki"><div class="kq">4. Self-Care Plan yang baik untuk guru TK di wilayah pesisir dan pertambangan harus bersifat:</div><div class="kopt" data-u="6" data-q="3" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Ideal dan sempurna agar hasilnya maksimal</div><div class="kopt" data-u="6" data-q="3" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Sama persis dengan standar self-care guru di kota besar</div><div class="kopt" data-u="6" data-q="3" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Realistis, kontekstual, bertahap, fleksibel, dan berkelanjutan sesuai kondisi nyata</div><div class="kopt" data-u="6" data-q="3" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Mahal dan memerlukan fasilitas khusus agar efektif</div></div><div class="ki"><div class="kq">5. Inti dari keseluruhan e-modul self-care ini yang paling tepat adalah:</div><div class="kopt" data-u="6" data-q="4" data-v="a" onclick="pickK(this)"><span class="kl">A</span>Guru TK yang sejahtera harus memiliki gaji yang layak terlebih dahulu</div><div class="kopt" data-u="6" data-q="4" data-v="b" onclick="pickK(this)"><span class="kl">B</span>Kesejahteraan guru TK sepenuhnya bergantung pada dukungan pemerintah</div><div class="kopt" data-u="6" data-q="4" data-v="c" onclick="pickK(this)"><span class="kl">C</span>Guru yang merawat dirinya sendiri adalah guru yang paling mampu merawat tumbuh kembang anak didiknya</div><div class="kopt" data-u="6" data-q="4" data-v="d" onclick="pickK(this)"><span class="kl">D</span>Self-care hanya diperlukan oleh guru yang sudah mengalami burnout (kelelahan berat yang membuat tidak bisa berfungsi)</div></div><button class="btnp" onclick="cekK(6)" style="margin-top:4px">Periksa jawaban saya</button>
+<div class="hkuis" id="u6-hk"></div></div></div><div class="navb">
+<button class="bsec" id="u6-prev" style="visibility:hidden" onclick="navC(6,curC[6]-1)">← Sebelumnya</button>
+<span class="navinf" id="u6-ni">Komponen 1 dari 5</span>
+<button class="btnp" id="u6-next" onclick="handleN(6)" style="background:#534AB7">Berikutnya →</button></div>
+</div></div>
+
+<div id="sc-post" class="sc"><div class="app">
+<div class="thdr" style="background:#27500A">
+<div class="thtit">Post-Test Wellbeing</div>
+<div class="thsub">PERMA-F · Isi setelah menyelesaikan semua unit · Adaptasi Butler & Kern (2016)</div></div>
+<div class="tintro">
+<p style="font-size:15px;color:#555;line-height:1.7;margin-bottom:.5rem">Berikut ini adalah pertanyaan tentang perasaan dan pengalaman Anda secara umum dalam kehidupan sehari-hari. <strong>Tidak ada jawaban yang benar atau salah.</strong></p>
+<div class="tskala">
+<div class="tsnums"><div class="tsn">0</div><div class="tsn">1</div><div class="tsn">2</div><div class="tsn">3</div><div class="tsn">4</div><div class="tsn">5</div><div class="tsn">6</div><div class="tsn">7</div><div class="tsn">8</div><div class="tsn">9</div><div class="tsn">10</div></div>
+<div class="tslbl"><span>0 = Tidak pernah / Sangat buruk</span><span>10 = Selalu / Sangat baik</span></div></div></div>
+<div class="tpbar"><div class="tpfill" id="post-pf" style="width:0%"></div></div>
+<div class="tplbl" id="post-pl">0 dari 23 pertanyaan dijawab</div>
+<div class="titem">
+<div class="tinum">Pertanyaan 1 dari 23</div>
+<div class="tiq">Seberapa sering Anda merasa sedang membuat kemajuan dalam mencapai tujuan-tujuan Anda?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-0" oninput="onSl(this,'post',0,'A1')">
+<div class="tslv" id="post-sv-0">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 2 dari 23</div>
+<div class="tiq">Seberapa sering Anda benar-benar terserap dan terfokus pada apa yang sedang Anda kerjakan?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-1" oninput="onSl(this,'post',1,'E1')">
+<div class="tslv" id="post-sv-1">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 3 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa gembira dan bahagia?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-2" oninput="onSl(this,'post',2,'P1')">
+<div class="tslv" id="post-sv-2">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 4 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa cemas atau khawatir?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-3" oninput="onSl(this,'post',3,'N1')">
+<div class="tslv" id="post-sv-3">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 5 dari 23</div>
+<div class="tiq">Seberapa sering Anda berhasil mencapai tujuan-tujuan penting yang telah Anda tetapkan untuk diri sendiri?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-4" oninput="onSl(this,'post',4,'A2')">
+<div class="tslv" id="post-sv-4">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 6 dari 23</div>
+<div class="tiq">Secara umum, bagaimana kondisi kesehatan Anda?</div>
+<div class="tia"><span>0 = Sangat buruk</span><span>10 = Sangat baik</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-5" oninput="onSl(this,'post',5,'H1')">
+<div class="tslv" id="post-sv-5">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 7 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda menjalani kehidupan yang bermakna dan bertujuan?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-6" oninput="onSl(this,'post',6,'M1')">
+<div class="tslv" id="post-sv-6">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 8 dari 23</div>
+<div class="tiq">Sejauh mana Anda mendapatkan bantuan dan dukungan dari orang lain ketika Anda membutuhkannya?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-7" oninput="onSl(this,'post',7,'R1')">
+<div class="tslv" id="post-sv-7">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 9 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda merasa bahwa apa yang Anda lakukan dalam hidup ini bernilai dan berharga?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-8" oninput="onSl(this,'post',8,'M2')">
+<div class="tslv" id="post-sv-8">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 10 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda merasa antusias dan tertarik pada berbagai hal dalam kehidupan Anda?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-9" oninput="onSl(this,'post',9,'E2')">
+<div class="tslv" id="post-sv-9">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 11 dari 23</div>
+<div class="tiq">Seberapa sering Anda merasa kesepian dalam kehidupan sehari-hari?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sangat sering</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-10" oninput="onSl(this,'post',10,'Lon')">
+<div class="tslv" id="post-sv-10">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 12 dari 23</div>
+<div class="tiq">Seberapa puas Anda dengan kondisi kesehatan fisik Anda saat ini?</div>
+<div class="tia"><span>0 = Sama sekali tidak puas</span><span>10 = Sangat puas</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-11" oninput="onSl(this,'post',11,'H2')">
+<div class="tslv" id="post-sv-11">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 13 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasakan emosi-emosi yang positif?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-12" oninput="onSl(this,'post',12,'P2')">
+<div class="tslv" id="post-sv-12">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 14 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa marah?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-13" oninput="onSl(this,'post',13,'N2')">
+<div class="tslv" id="post-sv-13">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 15 dari 23</div>
+<div class="tiq">Seberapa sering Anda mampu menangani tanggung jawab-tanggung jawab Anda dengan baik?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-14" oninput="onSl(this,'post',14,'A3')">
+<div class="tslv" id="post-sv-14">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 16 dari 23</div>
+<div class="tiq">Secara umum, seberapa sering Anda merasa sedih?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-15" oninput="onSl(this,'post',15,'N3')">
+<div class="tslv" id="post-sv-15">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 17 dari 23</div>
+<div class="tiq">Seberapa sering Anda lupa waktu ketika sedang melakukan sesuatu yang Anda nikmati?</div>
+<div class="tia"><span>0 = Tidak pernah</span><span>10 = Selalu</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-16" oninput="onSl(this,'post',16,'E3')">
+<div class="tslv" id="post-sv-16">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 18 dari 23</div>
+<div class="tiq">Dibandingkan dengan orang lain yang seusia dan berjenis kelamin sama, bagaimana kondisi kesehatan Anda?</div>
+<div class="tia"><span>0 = Jauh lebih buruk</span><span>10 = Jauh lebih baik</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-17" oninput="onSl(this,'post',17,'H3')">
+<div class="tslv" id="post-sv-17">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 19 dari 23</div>
+<div class="tiq">Sejauh mana Anda merasa dicintai oleh orang-orang di sekitar Anda?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-18" oninput="onSl(this,'post',18,'R2')">
+<div class="tslv" id="post-sv-18">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 20 dari 23</div>
+<div class="tiq">Sejauh mana Anda umumnya merasa memiliki arah yang jelas dalam hidup Anda?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-19" oninput="onSl(this,'post',19,'M3')">
+<div class="tslv" id="post-sv-19">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 21 dari 23</div>
+<div class="tiq">Seberapa puas Anda dengan hubungan-hubungan personal Anda (dengan keluarga, sahabat, rekan kerja)?</div>
+<div class="tia"><span>0 = Sangat tidak puas</span><span>10 = Sangat puas</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-20" oninput="onSl(this,'post',20,'R3')">
+<div class="tslv" id="post-sv-20">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 22 dari 23</div>
+<div class="tiq">Secara umum, sejauh mana Anda merasa tenteram dan damai dalam hati?</div>
+<div class="tia"><span>0 = Sama sekali tidak</span><span>10 = Sepenuhnya</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-21" oninput="onSl(this,'post',21,'P3')">
+<div class="tslv" id="post-sv-21">5</div></div>
+<div class="titem">
+<div class="tinum">Pertanyaan 23 dari 23</div>
+<div class="tiq">Secara keseluruhan, seberapa bahagiakah Anda dalam kehidupan saat ini?</div>
+<div class="tia"><span>0 = Sama sekali tidak bahagia</span><span>10 = Sangat bahagia</span></div>
+<input type="range" min="0" max="10" value="5" class="tsl" id="post-sl-22" oninput="onSl(this,'post',22,'Hap')">
+<div class="tslv" id="post-sv-22">5</div></div>
+<div id="post-sbtn"><button class="tsbtn" onclick="submitT('post')">Lihat Hasil Saya →</button></div>
+<div id="post-hsec" style="display:none">
+<div class="htwrap"><div class="httit">Profil Wellbeing Anda · Post-Test Wellbeing</div><div id="post-hasil"></div></div>
+<div class="htwrap"><div id="post-compare"></div></div>
+<button class="sbtn" onclick="salinT('post')">📋 Salin hasil untuk catatan pribadi</button>
+<div class="kfm" id="post-kfm">✅ Hasil berhasil disalin! Tempel di aplikasi catatan Anda.</div>
+<button onclick="goSelesai()" style="background:#534AB7;color:#fff;border:none;border-radius:9px;padding:11px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin-top:6px">Lihat Halaman Selesai →</button>
+</div></div></div>
+
+<!-- SELESAI -->
+<div id="sc-selesai" class="sc">
+<div class="selesai">
+<div class="slico">🎓</div>
+<div class="sltit">Selamat!<br>Anda Telah Menyelesaikan<br>E-Modul Self-Care Guru TK</div>
+<div class="slsub">Enam unit, puluhan refleksi, kisah nyata dari sesama guru TK Sulawesi Tenggara, dan sebuah Self-Care Plan yang Anda susun sendiri.</div>
+<div class="slchk">
+<div class="slci">✅ Unit 1 · Positive Emotion</div>
+<div class="slci">✅ Unit 2 · Engagement</div>
+<div class="slci">✅ Unit 3 · Relationships</div>
+<div class="slci">✅ Unit 4 · Meaning</div>
+<div class="slci">✅ Unit 5 · Accomplishment</div>
+<div class="slci">✅ Unit 6 · Self-Care Plan</div>
+</div>
+<div class="anbox" style="width:100%;max-width:380px;margin-bottom:1rem">
+<div class="antit">📊 Ringkasan Aktivitas Belajar</div>
+<div class="angrid">
+<div class="anitem"><div class="anlbl">Tanggal</div><div class="anval" id="an-tgl">—</div></div>
+<div class="anitem"><div class="anlbl">Total Durasi</div><div class="anval" id="an-dur">—</div></div>
+<div class="anitem"><div class="anlbl">Pre-Test</div><div class="anval" id="an-pre">—</div></div>
+<div class="anitem"><div class="anlbl">Post-Test</div><div class="anval" id="an-post">—</div></div>
+<div class="anitem anfw"><div class="anlbl">Skor Kuis per Unit</div><div class="anval" id="an-kuis">—</div></div>
+</div>
+</div>
+<div class="slquote">
+<div class="slqt">"Saya tidak ambil dari luar. Sumbernya dari dalam sendiriji. Kalau kita sudah bahagiakan diri ta sendiri, baru kita bisa pengaruhi orang lain, apalagi anak-anak ta di sekolah."</div>
+<div class="slqa">— Ibu S., Kepala Sekolah TK, wilayah pesisir Sulawesi Tenggara</div>
+</div>
+<div class="slacts">
+<button class="slbp" onclick="goPostTest()">📋 Isi Post-Test Wellbeing (jika belum)</button>
+<button class="slbs" onclick="goMenu()">📚 Buka ulang salah satu unit</button>
+<button class="slbs" onclick="tutupModul()">✕ Tutup e-modul</button>
+</div>
+<div class="slft">Terima kasih sudah meluangkan waktu dan hati untuk merawat diri sendiri.<br><br>
+Zulaeni Esita · Universitas Muhammadiyah Makassar · 2026</div>
+</div>
+</div>
+
+<script>
+
+var ITEMS_DATA=[{"kode": "A1", "q": "Seberapa sering Anda merasa sedang membuat kemajuan dalam mencapai tujuan-tujuan Anda?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "E1", "q": "Seberapa sering Anda benar-benar terserap dan terfokus pada apa yang sedang Anda kerjakan?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "P1", "q": "Secara umum, seberapa sering Anda merasa gembira dan bahagia?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "N1", "q": "Secara umum, seberapa sering Anda merasa cemas atau khawatir?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "A2", "q": "Seberapa sering Anda berhasil mencapai tujuan-tujuan penting yang telah Anda tetapkan untuk diri sendiri?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "H1", "q": "Secara umum, bagaimana kondisi kesehatan Anda?", "lo": "Sangat buruk", "hi": "Sangat baik"}, {"kode": "M1", "q": "Secara umum, sejauh mana Anda menjalani kehidupan yang bermakna dan bertujuan?", "lo": "Sama sekali tidak", "hi": "Sepenuhnya"}, {"kode": "R1", "q": "Sejauh mana Anda mendapatkan bantuan dan dukungan dari orang lain ketika Anda membutuhkannya?", "lo": "Sama sekali tidak", "hi": "Sepenuhnya"}, {"kode": "M2", "q": "Secara umum, sejauh mana Anda merasa bahwa apa yang Anda lakukan dalam hidup ini bernilai dan berharga?", "lo": "Sama sekali tidak", "hi": "Sepenuhnya"}, {"kode": "E2", "q": "Secara umum, sejauh mana Anda merasa antusias dan tertarik pada berbagai hal dalam kehidupan Anda?", "lo": "Sama sekali tidak", "hi": "Sepenuhnya"}, {"kode": "Lon", "q": "Seberapa sering Anda merasa kesepian dalam kehidupan sehari-hari?", "lo": "Sama sekali tidak", "hi": "Sangat sering"}, {"kode": "H2", "q": "Seberapa puas Anda dengan kondisi kesehatan fisik Anda saat ini?", "lo": "Sama sekali tidak puas", "hi": "Sangat puas"}, {"kode": "P2", "q": "Secara umum, seberapa sering Anda merasakan emosi-emosi yang positif?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "N2", "q": "Secara umum, seberapa sering Anda merasa marah?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "A3", "q": "Seberapa sering Anda mampu menangani tanggung jawab-tanggung jawab Anda dengan baik?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "N3", "q": "Secara umum, seberapa sering Anda merasa sedih?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "E3", "q": "Seberapa sering Anda lupa waktu ketika sedang melakukan sesuatu yang Anda nikmati?", "lo": "Tidak pernah", "hi": "Selalu"}, {"kode": "H3", "q": "Dibandingkan dengan orang lain yang seusia dan berjenis kelamin sama, bagaimana kondisi kesehatan Anda?", "lo": "Jauh lebih buruk", "hi": "Jauh lebih baik"}, {"kode": "R2", "q": "Sejauh mana Anda merasa dicintai oleh orang-orang di sekitar Anda?", "lo": "Sama sekali tidak", "hi": "Sepenuhnya"}, {"kode": "M3", "q": "Sejauh mana Anda umumnya merasa memiliki arah yang jelas dalam hidup Anda?", "lo": "Sama sekali tidak", "hi": "Sepenuhnya"}, {"kode": "R3", "q": "Seberapa puas Anda dengan hubungan-hubungan personal Anda (dengan keluarga, sahabat, rekan kerja)?", "lo": "Sangat tidak puas", "hi": "Sangat puas"}, {"kode": "P3", "q": "Secara umum, sejauh mana Anda merasa tenteram dan damai dalam hati?", "lo": "Sama sekali tidak", "hi": "Sepenuhnya"}, {"kode": "Hap", "q": "Secara keseluruhan, seberapa bahagiakah Anda dalam kehidupan saat ini?", "lo": "Sama sekali tidak bahagia", "hi": "Sangat bahagia"}];
+var KUIS_ANS={"1": ["b", "b", "c", "c", "b"], "2": ["b", "c", "b", "c", "b"], "3": ["b", "b", "c", "c", "b"], "4": ["b", "b", "c", "b", "c"], "5": ["b", "b", "c", "c", "b"], "6": ["b", "c", "b", "c", "c"]};
+var curC={1:0,2:0,3:0,4:0,5:0,6:0};
+var doneU={};
+var kAns={};
+var preA={},postA={};
+var AN={ss:new Date(),units:{},preS:null,preE:null,postS:null,postE:null,ks:{}};
+
+function tsN(){return new Date();}
+function durM(a,b){if(!a||!b)return'—';var m=Math.round((b-a)/60000);return m<1?'<1 mnt':m+' mnt';}
+function jamS(d){if(!d)return'—';return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});}
+function tglS(d){if(!d)return'—';return d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});}
+function cMsk(u){if(!AN.units[u])AN.units[u]={};AN.units[u].masuk=tsN();}
+function cKlr(u){if(AN.units[u])AN.units[u].keluar=tsN();}
+function hAkt(u){
+  var ids={1:['u1-s1','u1-s2','u1-s3','u1-r1','u1-r2','u1-r3'],
+    2:['u2-f1','u2-f2','u2-f3','u2-f4','u2-k1','u2-k2','u2-r1','u2-r2','u2-r3'],
+    3:['u3-a1','u3-a2','u3-a3','u3-a4','u3-surat','u3-r1','u3-r2','u3-r3'],
+    4:['u4-m1','u4-m2','u4-m3','u4-misi','u4-mom1','u4-mom2','u4-mom3','u4-r1','u4-r2'],
+    5:['u5-i1a','u5-i1b','u5-i1c','u5-i2a','u5-i2b','u5-i2c','u5-i3a','u5-i3b','u5-i3c','u5-surat','u5-r1','u5-r2'],
+    6:['u6-pe1','u6-pe2','u6-eng1','u6-eng2','u6-rel1','u6-rel2','u6-mea1','u6-mea2','u6-acc1','u6-acc2','u6-fis1','u6-fis2']};
+  var ls=ids[u]||[],f=0;
+  ls.forEach(function(id){var e=document.getElementById(id);if(e&&(e.value||'').trim().length>3)f++;});
+  return {f:f,t:ls.length};
+}
+
+function showSc(id){document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');window.scrollTo(0,0);try{simpanProgres();}catch(e){}}
+function goHome(){showSc('sc-cover');}
+function goPeta(){showSc('sc-peta');}
+function goPetunjuk(){showSc('sc-petunjuk');}
+function goPreTest(){AN.preS=tsN();showSc('sc-pre');initSl('pre');}
+function goMenu(){
+  for(var u=1;u<=6;u++){
+    var sc=document.getElementById('sc-u'+u);
+    if(sc&&sc.classList.contains('active'))cKlr(u);
+  }
+  showSc('sc-menu');
+}
+function goUnit(u){showSc('sc-u'+u);cMsk(u);}
+function goPostTest(){AN.postS=tsN();showSc('sc-post');initSl('post');}
+function goSelesai(){
+  cKlr(6);showSc('sc-selesai');
+  var el;
+  el=document.getElementById('an-tgl');if(el)el.textContent=tglS(AN.ss);
+  el=document.getElementById('an-dur');if(el)el.textContent=durM(AN.ss,new Date());
+  el=document.getElementById('an-pre');
+  if(el){
+    if(AN.preE) el.textContent=durM(AN.preS,AN.preE);
+    else if(Object.keys(preA).length>=23) el.textContent='Sudah diisi ✓';
+    else el.textContent='Belum diisi';
+  }
+  el=document.getElementById('an-post');if(el)el.textContent=AN.postE?durM(AN.postS,AN.postE):'Belum diisi';
+  var ks=[];for(var u=1;u<=6;u++)ks.push('U'+u+':'+(AN.ks[u]!==undefined?AN.ks[u]+'/5':'—'));
+  el=document.getElementById('an-kuis');if(el)el.textContent=ks.join('  ');
+}
+function tutupModul(){
+  if(confirm('Apakah Anda yakin ingin menutup e-modul?\nJawaban Anda tetap tersimpan di browser perangkat ini.')){
+    window.close();
+    document.body.innerHTML='<div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#534AB7;padding:2rem;text-align:center"><div style="font-size:48px;margin-bottom:1rem">👋</div><div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:.75rem">E-Modul Sudah Ditutup</div><div style="font-size:16px;color:rgba(255,255,255,.85);line-height:1.7">Terima kasih sudah belajar hari ini.<br><br>Untuk membuka kembali, pindai kode QR di buku Anda.</div></div>';
+  }
+}
+
+function navC(u,n){
+  if(n<0||n>4)return;
+  var pv=curC[u];
+  document.getElementById('u'+u+'-c'+pv).classList.remove('active');
+  document.querySelectorAll('.cbtn[data-u="'+u+'"][data-c="'+pv+'"]').forEach(function(b){b.classList.remove('active');b.style.background='';b.style.color='';b.style.borderColor='';});
+  curC[u]=n;
+  document.getElementById('u'+u+'-c'+n).classList.add('active');
+  var ucol=getComputedStyle(document.getElementById('sc-u'+u)).getPropertyValue('--uc').trim();
+  document.querySelectorAll('.cbtn[data-u="'+u+'"][data-c="'+n+'"]').forEach(function(b){b.classList.add('active');b.style.background=ucol;b.style.color='#fff';b.style.borderColor=ucol;});
+  for(var i=0;i<5;i++)document.getElementById('u'+u+'-pd'+i).classList.toggle('done',i<=n);
+  document.getElementById('u'+u+'-plbl').textContent=(n+1)+' dari 5';
+  var pv2b=document.getElementById('u'+u+'-prev');if(pv2b){pv2b.style.visibility=n===0?'hidden':'visible';}
+  var ni=document.getElementById('u'+u+'-ni');if(ni)ni.textContent='Komponen '+(n+1)+' dari 5';
+  var nb=document.getElementById('u'+u+'-next');
+  if(nb){
+    if(n===4&&u===6)nb.textContent='Selesai & Lanjut ke Post-Test ✓';
+    else if(n===4)nb.textContent='Selesai ✓';
+    else nb.textContent='Berikutnya →';
+    nb.style.background=getComputedStyle(document.getElementById('sc-u'+u)).getPropertyValue('--uc').trim();
+  }
+  if(n===4&&!doneU[u]){doneU[u]=true;var de=document.getElementById('done-'+u);if(de)de.textContent='✅';}
+  window.scrollTo(0,0);
+}
+function handleN(u){
+  if(curC[u]<4)navC(u,curC[u]+1);
+  else if(u===6){cKlr(6);goPostTest();}
+  else goMenu();
+}
+
+function ckEmo(el){
+  el.classList.toggle('checked');
+  var ck=el.querySelector('.eck');ck.textContent=el.classList.contains('checked')?'✓':'';
+  var n=document.querySelectorAll('#u1-emo .ei.checked').length;
+  var r=document.getElementById('u1-emo-r');
+  if(n===0)r.textContent='';
+  else if(n<=2)r.textContent=n+' emosi positif — terus latih kepekaan Anda!';
+  else if(n<=5)r.textContent=n+' emosi positif — Anda memiliki sumber emosi positif yang kaya!';
+  else r.textContent=n+' emosi positif — luar biasa!';
+}
+function ckFlow(el){
+  el.classList.toggle('checked');
+  var ck=el.querySelector('.eck');ck.textContent=el.classList.contains('checked')?'✓':'';
+  var n=document.querySelectorAll('#u2-flow .fli.checked').length;
+  var r=document.getElementById('u2-flr');
+  if(n===0)r.textContent='';
+  else if(n<=2)r.textContent=n+' tanda flow — ada momen keterlibatan yang sudah Anda rasakan.';
+  else if(n<=4)r.textContent=n+' tanda flow — engagement Anda cukup tinggi!';
+  else r.textContent='Semua 5 tanda! Engagement Anda sangat tinggi.';
+}
+var strSel=[];
+function pilStr(el){
+  var was=el.classList.contains('sel');
+  if(!was&&strSel.length>=2)return;
+  el.classList.toggle('sel');
+  if(!was)strSel.push(el.dataset.label);else strSel=strSel.filter(function(x){return x!==el.dataset.label;});
+  var r=document.getElementById('u2-strr');
+  if(strSel.length===0)r.textContent='Klik kekuatan yang paling menggambarkan diri Anda (maks. 2)...';
+  else if(strSel.length===1)r.textContent='Kekuatan Anda: '+strSel[0]+'. Pilih satu lagi.';
+  else r.textContent='Kekuatan utama Anda: '+strSel[0]+' dan '+strSel[1]+'. Gunakan keduanya setiap hari!';
+}
+var RELTXT=["Rekan sejawat adalah lingkaran relasi yang paling sering berinteraksi langsung. Mereka adalah tempat saling menggantikan saat izin, berbagi beban kerja, dan curhat harian.","Kepala sekolah adalah sumber dukungan profesional — arahan, motivasi, dan perlindungan. Keterbukaan komunikasi dengan pimpinan meningkatkan rasa aman dan semangat kerja.","Keluarga adalah fondasi dukungan emosional terkuat. Dukungan keluarga memberikan stabilitas psikologis yang menopang guru dalam menghadapi tekanan pekerjaan.","Orang tua murid adalah mitra pendidikan yang penting. Kerja sama yang baik mengurangi konflik dan meningkatkan rasa diapresiasi."];
+var DTABTXT=["Dukungan emosional: rasa didengar, dipahami, dan diterima apa adanya. Contoh: rekan guru yang mau mendengarkan saat Anda berkeluh kesah tanpa menghakimi setelah hari yang berat.","Dukungan instrumental: bantuan nyata berupa tenaga, waktu, atau materi. Contoh: teman sejawat menggantikan mengajar saat Anda tidak bisa hadir karena keperluan mendesak.","Dukungan informasi: saran, masukan, dan berbagi pengetahuan praktis. Contoh: kepala sekolah memberi arahan teknis saat ada masalah di kelas atau anak berkebutuhan khusus.","Dukungan penghargaan: pengakuan, apresiasi, dan validasi atas kerja keras. Contoh: orang tua murid mengucapkan terima kasih secara pribadi ketika anaknya menunjukkan perkembangan signifikan."];
+function pilRel(el){
+  document.querySelectorAll('#u3-rel .relc').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('u3-reld').textContent=RELTXT[+el.dataset.r];
+}
+function pilDtab(el){
+  el.closest('.dtabw').querySelectorAll('.dtb').forEach(function(t){t.classList.remove('active');t.style.background='';t.style.color='';t.style.borderColor='';});
+  el.classList.add('active');
+  var uc=getComputedStyle(document.getElementById('sc-u3')).getPropertyValue('--uc').trim();
+  el.style.background=uc;el.style.color='#fff';el.style.borderColor=uc;
+  document.getElementById('u3-dtabd').textContent=DTABTXT[+el.dataset.i];
+}
+var MKNTXT=["Makna dari kontribusi: dampak nyata yang Anda berikan pada perkembangan anak usia dini — fondasi yang akan mereka bawa seumur hidup. 90% perkembangan otak terjadi sebelum usia 5 tahun.","Makna dari nilai: nilai-nilai yang Anda pegang — kejujuran, kasih sayang, kesabaran — yang tercermin dalam cara Anda mengajar. Nilai-nilai ini adalah kompas yang membuat pekerjaan terasa autentik.","Makna dari identitas: siapa Anda sebagai guru TK — sebuah identitas profesional yang penuh kehormatan meski sering diremehkan orang lain."];
+function pilMkn(el){
+  document.querySelectorAll('#u4-mkn .mknc').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('u4-mknd').textContent=MKNTXT[+el.dataset.m];
+}
+function pilPtab(el){
+  el.closest('.ptabw').querySelectorAll('.ptb').forEach(function(t){t.classList.remove('active');t.style.background='';t.style.color='';t.style.borderColor='';});
+  el.classList.add('active');
+  var uc=getComputedStyle(document.getElementById('sc-u5')).getPropertyValue('--uc').trim();
+  el.style.background=uc;el.style.color='#fff';el.style.borderColor=uc;
+  var p=+el.dataset.p;
+  document.querySelectorAll('#u5-pp0,#u5-pp1').forEach(function(pp,i){pp.classList.toggle('show',i===p);});
+}
+function ckPen(el){
+  el.classList.toggle('checked');
+  var ck=el.querySelector('.pck');ck.textContent=el.classList.contains('checked')?'✓':'';
+  var n=document.querySelectorAll('#u5-pp0 .peni.checked,#u5-pp1 .peni.checked').length;
+  var r=document.getElementById('u5-penr');
+  if(n===0)r.textContent='';
+  else if(n<=3)r.textContent=n+' pencapaian — terus gali, masih banyak lagi!';
+  else if(n<=7)r.textContent=n+' pencapaian! Anda jauh lebih berprestasi dari yang Anda kira.';
+  else r.textContent=n+' pencapaian — luar biasa!';
+}
+var HMBTXT=["Solusi: tetapkan standar yang kontekstual — sesuai kondisi nyata Anda, bukan kondisi ideal.","Solusi: latih diri untuk mengenali bahwa setiap langkah maju, sekecil apa pun, adalah pencapaian yang nyata dan layak diakui.","Solusi: ingatkan diri bahwa apresiasi diri bukan kesombongan — ia adalah pengakuan jujur atas kerja keras yang nyata. Anda berhak merasa bangga.","Solusi: bedakan antara merendah di depan orang lain dengan mengapresiasi diri dalam hati — keduanya bisa berjalan bersama."];
+function pilHmb(el){
+  document.querySelectorAll('#u5-hmb .hmbc').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('u5-hmbd').textContent=HMBTXT[+el.dataset.h];
+}
+function togPr(el){el.querySelector('.prbody').classList.toggle('open');}
+function updPlan(){
+  var ids=['u6-pe1','u6-pe2','u6-eng1','u6-eng2','u6-rel1','u6-rel2','u6-mea1','u6-mea2','u6-acc1','u6-acc2','u6-fis1','u6-fis2'];
+  var f=0;ids.forEach(function(id){var e=document.getElementById(id);if(e&&(e.value||'').trim().length>5)f++;});
+  var pct=Math.round(f/ids.length*100);
+  var pf=document.getElementById('u6-pfill');if(pf)pf.style.width=pct+'%';
+  var pp=document.getElementById('u6-pct');if(pp)pp.textContent=pct+'%';
+  var pm=document.getElementById('u6-pmsg');
+  if(pm){if(pct===0)pm.textContent='Mulai isi rencana Anda di atas...';
+  else if(pct<30)pm.textContent='Langkah awal yang bagus! Terus isi rencana Anda.';
+  else if(pct<60)pm.textContent='Setengah jalan! Anda sedang membangun fondasi yang kuat.';
+  else if(pct<100)pm.textContent='Hampir selesai! Lengkapi rencana Anda.';
+  else pm.textContent='Rencana lengkap! Self-Care Plan Anda siap dijalankan.';}
+}
+
+function pickK(el){
+  var q=el.dataset.q,u=el.dataset.u;
+  document.querySelectorAll('.kopt[data-u="'+u+'"][data-q="'+q+'"]').forEach(function(o){o.classList.remove('sel');});
+  el.classList.add('sel');
+  if(!kAns[u])kAns[u]={};kAns[u][q]=el.dataset.v;
+}
+function cekK(u){
+  var correct=0,ans=KUIS_ANS[u];
+  for(var q=0;q<5;q++){
+    var uv=kAns[u]?kAns[u][q]:null;
+    document.querySelectorAll('.kopt[data-u="'+u+'"][data-q="'+q+'"]').forEach(function(o){
+      o.classList.remove('correct','wrong');
+      if(o.dataset.v===ans[q])o.classList.add('correct');
+      else if(uv&&o.dataset.v===uv&&uv!==ans[q])o.classList.add('wrong');
+    });
+    if(uv===ans[q])correct++;
+  }
+  AN.ks[u]=correct;
+  var h=document.getElementById('u'+u+'-hk');h.style.display='block';
+  if(correct===5)h.textContent='Sempurna! Semua '+correct+' jawaban benar.';
+  else if(correct>=3)h.textContent=correct+' dari 5 benar. Bagus! Untuk yang belum tepat, baca kembali materi.';
+  else h.textContent=correct+' dari 5 benar. Silakan baca kembali materi Komponen 2.';
+}
+
+function initSl(t){
+  var a=t==='pre'?preA:postA;
+  ITEMS_DATA.forEach(function(item,i){
+    var el=document.getElementById(t+'-sl-'+i);
+    if(el){
+      var sv=document.getElementById(t+'-sv-'+i);
+      if(a[item.kode]!==undefined){           /* sudah dijawab (mis. dilanjutkan dari sesi sebelumnya) */
+        el.value=a[item.kode]; el.classList.add('answered'); updSlC(el);
+        if(sv){ sv.textContent=a[item.kode]; sv.classList.remove('belum'); }
+      } else {                                 /* belum dijawab */
+        el.value=5; el.classList.remove('answered'); el.style.background='#E0E0E0';
+        if(sv){ sv.textContent='—'; sv.classList.add('belum'); }
+      }
+      if(!el._wired){                          /* pasang sekali: tap tanpa menggeser pun terhitung */
+        el._wired=true;
+        el.addEventListener('pointerup', function(){ onSl(el,t,i,item.kode); });
+      }
+    }
+  });
+  updTP(t);
+}
+function onSl(el,t,i,kode){
+  var v=parseInt(el.value);
+  var sv=document.getElementById(t+'-sv-'+i);
+  if(sv){ sv.textContent=v; sv.classList.remove('belum'); }
+  var a=t==='pre'?preA:postA; a[kode]=v;
+  el.classList.add('answered');
+  updSlC(el); updTP(t);
+}
+function updSlC(el){
+  var p=parseInt(el.value)/10*100;
+  el.style.background='linear-gradient(to right,#534AB7 '+p+'%,#E0E0E0 '+p+'%)';
+}
+function updTP(t){
+  var a=t==='pre'?preA:postA,f=Object.keys(a).length,p=Math.round(f/23*100);
+  var pf=document.getElementById(t+'-pf');if(pf)pf.style.width=p+'%';
+  var pl=document.getElementById(t+'-pl');if(pl)pl.textContent=f+' dari 23 pertanyaan dijawab';
+}
+function avg(a,ks){var s=0,n=0;ks.forEach(function(k){if(a[k]!==undefined){s+=a[k];n++;}});return n>0?Math.round(s/n*10)/10:null;}
+function hSkor(a){
+  var P=avg(a,['P1','P2','P3']),E=avg(a,['E1','E2','E3']),R=avg(a,['R1','R2','R3']),
+      M=avg(a,['M1','M2','M3']),A=avg(a,['A1','A2','A3']),H=avg(a,['H1','H2','H3']),
+      Hap=a['Hap']!==undefined?a['Hap']:null,Lon=a['Lon']!==undefined?a['Lon']:null,
+      NE=avg(a,['N1','N2','N3']);
+  var owi=[P,E,R,M,A,Hap].filter(function(x){return x!==null;});
+  var OW=owi.length>0?Math.round(owi.reduce(function(a,b){return a+b;},0)/owi.length*10)/10:null;
+  return {P:P,E:E,R:R,M:M,A:A,H:H,Hap:Hap,Lon:Lon,NE:NE,OW:OW};
+}
+function kat(s){if(s===null)return{lb:'—',cls:''};if(s<4)return{lb:'Rendah',cls:'katr'};if(s<7)return{lb:'Sedang',cls:'kats'};return{lb:'Tinggi',cls:'katt'};}
+var DIMS=[{k:'P',n:'Positive Emotion',c:'#C0392B'},{k:'E',n:'Engagement',c:'#B7610A'},{k:'R',n:'Relationships',c:'#1A7A5E'},{k:'M',n:'Meaning',c:'#0C447C'},{k:'A',n:'Accomplishment',c:'#27500A'},{k:'H',n:'Kesehatan Fisik',c:'#2D6A4F'}];
+function tampHasil(skor,cid){
+  var el=document.getElementById(cid);if(!el)return;
+  var ow=skor.OW!==null?skor.OW.toFixed(1):'—',ok=kat(skor.OW);
+  var pesan=skor.OW===null?'Lengkapi semua jawaban untuk melihat hasil.':skor.OW>=7?'Wellbeing Anda berada pada level yang baik. Teruslah merawat diri!':skor.OW>=4?'Wellbeing Anda berada pada level sedang. E-modul ini dirancang untuk membantu Anda meningkatkannya.':'Wellbeing Anda membutuhkan perhatian lebih. E-modul ini hadir untuk mendukung perjalanan pemulihan Anda.';
+  var dh=DIMS.map(function(d){
+    var s=skor[d.k],ss=s!==null?s.toFixed(1):'—',pct=s!==null?s/10*100:0,k=kat(s);
+    return '<div class="drow"><div class="dbadge" style="background:'+d.c+'">'+d.k+'</div><div class="dinfo"><div class="dname">'+d.n+'</div><span class="dkat '+k.cls+'">'+k.lb+'</span></div><div class="dbarw"><div class="dbar"><div class="dbarfill" style="width:'+pct+'%;background:'+d.c+'"></div></div><div class="dval" style="color:'+d.c+'">'+ss+'</div></div></div>';
+  }).join('');
+  el.innerHTML='<div class="owbox"><div class="owval">'+ow+'</div><div class="owlbl">Skor Overall Wellbeing (skala 0–10)</div><div class="owkat">'+ok.lb+'</div></div>'+dh+'<div class="pbox">'+pesan+'</div>';
+}
+function tampCmp(){
+  var pre=hSkor(preA),post=hSkor(postA);
+  var el=document.getElementById('post-compare');if(!el)return;
+  var CDS=[{k:'P',n:'P - Positive Emotion'},{k:'E',n:'E - Engagement'},{k:'R',n:'R - Relationships'},{k:'M',n:'M - Meaning'},{k:'A',n:'A - Accomplishment'},{k:'H',n:'H - Fisik'},{k:'OW',n:'Overall Wellbeing'}];
+  var rows=CDS.map(function(d){
+    var pv=pre[d.k],sv=post[d.k],pp=pv!==null?pv/10*100:0,sp=sv!==null?sv/10*100:0;
+    var dt=pv!==null&&sv!==null?Math.round((sv-pv)*10)/10:null;
+    var ds=dt!==null?(dt>0?'+'+dt:String(dt)):'-';
+    var dc=dt===null?'dze':dt>0?'dpl':dt<0?'dmi':'dze';
+    return '<div class="crow"><div class="cdim">'+d.n+'</div><div class="cbars"><div class="cbarw"><span class="cbarl">Pre</span><div class="cbar"><div class="cbpre" style="width:'+pp+'%"></div></div></div><div class="cbarw"><span class="cbarl">Post</span><div class="cbar"><div class="cbpost" style="width:'+sp+'%"></div></div></div></div><div class="cdelta '+dc+'">'+ds+'</div></div>';
+  }).join('');
+  var dt2=post.OW!==null&&pre.OW!==null?Math.round((post.OW-pre.OW)*10)/10:null;
+  var msg=dt2!==null?(dt2>0?'Selamat! Wellbeing Anda meningkat sebesar '+dt2+' poin setelah mempelajari e-modul ini.':dt2===0?'Skor Anda stabil. Teruslah menjalankan Self-Care Plan yang sudah Anda susun.':'Tidak apa-apa. Perjalanan self-care adalah proses jangka panjang. Teruslah berlatih!'):'';
+  el.innerHTML='<div style="font-size:16px;font-weight:700;color:#534AB7;margin-bottom:.65rem;text-align:center">Perbandingan Pre-Test vs Post-Test</div>'+rows+(msg?'<div class="pbox">'+msg+'</div>':'');
+}
+function submitT(t){
+  var a=t==='pre'?preA:postA,f=Object.keys(a).length;
+  if(f<23){alert('Mohon jawab semua 23 pertanyaan. Baru '+f+' pertanyaan dijawab.');return;}
+  var s=hSkor(a);
+  tampHasil(s,t+'-hasil');
+  if(t==='pre'){AN.preE=tsN();simpanProgres();}
+  if(t==='post'){tampCmp();AN.postE=tsN();simpanProgres();}
+  document.getElementById(t+'-hsec').style.display='block';
+  document.getElementById(t+'-sbtn').style.display='none';
+  window.scrollTo(0,0);
+}
+function testTeks(t){
+  var a=t==='pre'?preA:postA,s=hSkor(a),lb=t==='pre'?'PRE-TEST':'POST-TEST';
+  var tx='=== E-MODUL SELF-CARE GURU TK ===\n'+lb+' WELLBEING · PERMA-F\nTanggal: '+new Date().toLocaleDateString('id-ID')+'\n\n--- JAWABAN ITEM ---\n';
+  ITEMS_DATA.forEach(function(item,i){tx+=i+1+'. ['+item.kode+'] '+item.q+'\nJawaban: '+(a[item.kode]!==undefined?a[item.kode]:'—')+'\n\n';});
+  tx+='--- SKOR PER DIMENSI ---\n';
+  tx+='P: '+(s.P!==null?s.P.toFixed(1):'—')+'\nE: '+(s.E!==null?s.E.toFixed(1):'—')+'\nR: '+(s.R!==null?s.R.toFixed(1):'—')+'\nM: '+(s.M!==null?s.M.toFixed(1):'—')+'\nA: '+(s.A!==null?s.A.toFixed(1):'—')+'\nH: '+(s.H!==null?s.H.toFixed(1):'—')+'\nHap: '+(s.Hap!==null?s.Hap:'—')+'\nLon: '+(s.Lon!==null?s.Lon:'—')+'\nNE: '+(s.NE!==null?s.NE.toFixed(1):'—')+'\nOVERALL: '+(s.OW!==null?s.OW.toFixed(1):'—');
+  return tx;
+}
+function salinT(t){cpClip(testTeks(t),t+'-kfm');}
+
+function gv(id){var e=document.getElementById(id);return e?(e.value||'').trim()||'(belum diisi)':'(belum diisi)';}
+function gEmo(){return Array.from(document.querySelectorAll('#u1-emo .ei.checked')).map(function(e){return e.dataset.label;}).join(', ')||'(belum diisi)';}
+function bTeks(u){
+  var tgl=new Date().toLocaleDateString('id-ID');
+  var NM={1:'UNIT 1 · POSITIVE EMOTION',2:'UNIT 2 · ENGAGEMENT',3:'UNIT 3 · RELATIONSHIPS',4:'UNIT 4 · MEANING',5:'UNIT 5 · ACCOMPLISHMENT',6:'UNIT 6 · SELF-CARE PLAN'};
+  var t='=== E-MODUL SELF-CARE GURU TK ===\n'+NM[u]+'\nTanggal: '+tgl+'\n\n';
+  if(u===1){t+='--- PETA EMOSI ---\n'+gEmo()+'\n\n--- JURNAL SYUKUR ---\n1. '+gv('u1-s1')+'\n2. '+gv('u1-s2')+'\n3. '+gv('u1-s3')+'\n\n--- REFLEKSI ---\n1. '+gv('u1-r1')+'\n2. '+gv('u1-r2')+'\n3. '+gv('u1-r3');}
+  else if(u===2){t+='--- PETA FLOW ---\nSituasi: '+gv('u2-f1')+'\nPerasaan: '+gv('u2-f2')+'\nKegiatan: '+gv('u2-f3')+'\nKekuatan: '+gv('u2-f4')+'\n\n--- KEKUATAN UNIK ---\n1: '+gv('u2-k1')+'\n2: '+gv('u2-k2')+'\n\n--- REFLEKSI ---\n1. '+gv('u2-r1')+'\n2. '+gv('u2-r2')+'\n3. '+gv('u2-r3');}
+  else if(u===3){t+='--- PETA RELASI ---\nEmosional: '+gv('u3-a1')+'\nInstrumental: '+gv('u3-a2')+'\nInformasi: '+gv('u3-a3')+'\nPenghargaan: '+gv('u3-a4')+'\n\n--- SURAT APRESIASI ---\n'+gv('u3-surat')+'\n\n--- REFLEKSI ---\n1. '+gv('u3-r1')+'\n2. '+gv('u3-r2')+'\n3. '+gv('u3-r3');}
+  else if(u===4){t+='--- PERNYATAAN MISI ---\nKarena: '+gv('u4-m1')+'\nBermakna: '+gv('u4-m2')+'\nNilai: '+gv('u4-m3')+'\nMisi: '+gv('u4-misi')+'\n\n--- MOMEN BERMAKNA ---\n1. '+gv('u4-mom1')+'\n2. '+gv('u4-mom2')+'\n3. '+gv('u4-mom3')+'\n\n--- REFLEKSI ---\n1. '+gv('u4-r1')+'\n2. '+gv('u4-r2');}
+  else if(u===5){t+='--- INVENTARIS ---\nMinggu: '+gv('u5-i1a')+', '+gv('u5-i1b')+', '+gv('u5-i1c')+'\nBulan: '+gv('u5-i2a')+', '+gv('u5-i2b')+', '+gv('u5-i2c')+'\nKarir: '+gv('u5-i3a')+', '+gv('u5-i3b')+', '+gv('u5-i3c')+'\n\n--- SURAT DIRI ---\n'+gv('u5-surat')+'\n\n--- REFLEKSI ---\n1. '+gv('u5-r1')+'\n2. '+gv('u5-r2');}
+  else{t+='--- RANGKUMAN ---\n1. '+gv('u6-rv1')+'\n2. '+gv('u6-rv2')+'\n3. '+gv('u6-rv3')+'\n4. '+gv('u6-rv4')+'\n\n--- SELF-CARE PLAN ---\nP: '+gv('u6-pe1')+' | '+gv('u6-pe2')+'\nE: '+gv('u6-eng1')+' | '+gv('u6-eng2')+'\nR: '+gv('u6-rel1')+' | '+gv('u6-rel2')+'\nM: '+gv('u6-mea1')+' | '+gv('u6-mea2')+'\nA: '+gv('u6-acc1')+' | '+gv('u6-acc2')+'\nFisik: '+gv('u6-fis1')+' | '+gv('u6-fis2');}
+  return t;
+}
+function cpClip(teks,kid){
+  function ok(){var el=document.getElementById(kid);if(el)el.style.display='block';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(teks).then(ok).catch(function(){fb(teks,kid);});
+  }else fb(teks,kid);
+}
+function fb(teks,kid){
+  var ta=document.createElement('textarea');ta.value=teks;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');var el=document.getElementById(kid);if(el)el.style.display='block';}catch(e){alert('Silakan salin jawaban Anda secara manual.');}
+  document.body.removeChild(ta);
+}
+function doSalin(u){cpClip(bTeks(u),'u'+u+'-kfm');}
+
+/* ---- toast notifikasi ---- */
+function gsToast(msg, tipe){
+  var el=document.getElementById('gs-toast');
+  if(!el){ el=document.createElement('div'); el.id='gs-toast';
+    el.innerHTML='<span class="gsx" onclick="this.parentNode.style.display=\'none\'">✕</span><span id="gs-toast-msg"></span>';
+    document.body.appendChild(el); }
+  el.className=tipe||'send';
+  document.getElementById('gs-toast-msg').innerHTML=msg;
+  el.style.display='block';
+  if(tipe==='ok'){ clearTimeout(el._t); el._t=setTimeout(function(){el.style.display='none';},4500); }
+}
+
+/* ============================================================
+   SIMPAN & LANJUTKAN PROGRES  (localStorage, v1)
+   Menyimpan progres di perangkat guru agar bisa dilanjutkan
+   beberapa hari kemudian tanpa mengulang dari awal.
+   Versi pembaca: tidak ada data yang dikirim ke mana pun.
+   ============================================================ */
+var LS_KEY='emodul_selfcare_pembaca_v1';
+var LS_OK=(function(){ try{ var k='__emodul_test__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }catch(e){ return false; } })();
+
+function _kumpulkanField(){
+  var o={};
+  document.querySelectorAll('textarea[id], input[id], select[id]').forEach(function(el){
+    if(el.type==='range') return;                 /* slider dipulihkan lewat preA/postA */
+    if(el.type==='checkbox') o[el.id]=el.checked?1:0;
+    else o[el.id]=el.value;
+  });
+  return o;
+}
+function _layarAktif(){ var s=document.querySelector('.sc.active'); return s?s.id:'sc-cover'; }
+
+function simpanProgres(){
+  if(!LS_OK) return;
+  try{
+    var data={ ver:1, waktu:new Date().toISOString(),
+      preA:preA, postA:postA, kAns:kAns, ks:AN.ks,
+      doneU:doneU,
+      layar:_layarAktif(), fields:_kumpulkanField() };
+    localStorage.setItem(LS_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+var _spT=null;
+function simpanProgresDeb(){ if(!LS_OK)return; clearTimeout(_spT); _spT=setTimeout(simpanProgres,600); }
+
+function _adaIsi(d){
+  function n(o){return o?Object.keys(o).length:0;}
+  var isi=d.fields&&Object.keys(d.fields).some(function(k){return typeof d.fields[k]==='string'&&d.fields[k].trim();});
+  return !!(n(d.preA)||n(d.postA)||n(d.kAns)||n(d.doneU)||isi);
+}
+
+function pulihkanProgres(d){
+  try{
+    preA=d.preA||{}; postA=d.postA||{}; kAns=d.kAns||{};
+    doneU=d.doneU||{};
+    if(d.ks) AN.ks=d.ks;
+    if(d.fields){ for(var id in d.fields){ var el=document.getElementById(id);
+      if(el){ if(el.type==='checkbox') el.checked=!!d.fields[id]; else el.value=d.fields[id]; } } }
+    for(var u=1;u<=6;u++){ curC[u]=0; if(doneU[u]){ var de=document.getElementById('done-'+u); if(de)de.textContent='✅'; } }
+    _tutupResume();
+    if(Object.keys(preA).length<23) goPreTest(); else goMenu();
+    updPlan();
+    gsToast('✔ Jawaban Anda dipulihkan.','ok');
+  }catch(e){ _tutupResume(); gsToast('⚠ Gagal memulihkan progres; mulai dari awal.','warn'); }
+}
+function mulaiBaruProgres(){ try{ if(LS_OK) localStorage.removeItem(LS_KEY); }catch(e){} _tutupResume(); location.reload(); }
+
+function _tutupResume(){ var o=document.getElementById('resume-ov'); if(o)o.style.display='none'; }
+function _tampilkanResume(d){
+  var ov=document.createElement('div'); ov.id='resume-ov';
+  ov.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(40,35,80,.55);display:flex;align-items:center;justify-content:center;padding:20px';
+  ov.innerHTML=
+    '<div style="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center;font-family:inherit">'
+    +'<div style="font-size:40px;margin-bottom:8px">\uD83D\uDCD6</div>'
+    +'<div style="font-size:18px;font-weight:800;color:#534AB7;margin-bottom:6px">Lanjutkan progres Anda?</div>'
+    +'<div style="font-size:15.5px;color:#444;line-height:1.6;margin-bottom:16px">Ada jawaban yang tersimpan di perangkat ini. Anda dapat melanjutkan tanpa mengulang.</div>'
+    +'<button id="resume-lanjut" style="width:100%;background:#534AB7;color:#fff;border:none;border-radius:10px;padding:12px;font-size:16.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:9px">Lanjutkan</button>'
+    +'<button id="resume-baru" style="width:100%;background:#fff;color:#B7610A;border:1.5px solid #E2D9C8;border-radius:10px;padding:11px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit">Mulai baru</button>'
+    +'<div style="font-size:13.5px;color:#999;margin-top:11px;line-height:1.5">"Mulai baru" akan menghapus progres tersimpan di perangkat ini.</div>'
+    +'</div>';
+  document.body.appendChild(ov);
+  document.getElementById('resume-lanjut').addEventListener('click',function(){ pulihkanProgres(d); });
+  document.getElementById('resume-baru').addEventListener('click',function(){ if(confirm('Yakin mulai baru? Jawaban yang tersimpan akan dihapus.')) mulaiBaruProgres(); });
+}
+
+function cekRestore(){
+  if(!LS_OK) return;
+  var raw; try{ raw=localStorage.getItem(LS_KEY); }catch(e){ return; }
+  if(!raw) return;
+  var d; try{ d=JSON.parse(raw); }catch(e){ return; }
+  if(!d || !_adaIsi(d)) return;
+  _tampilkanResume(d);
+}
+
+document.addEventListener('input',  simpanProgresDeb, true);
+document.addEventListener('change', simpanProgresDeb, true);
+cekRestore();
+
+</script>
+</body>
+</html>
